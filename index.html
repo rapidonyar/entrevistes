@@ -41,6 +41,8 @@ h1{margin:.5rem 0 .2rem;font-size:clamp(2rem,5.5vw,3.4rem);font-weight:800;lette
 .stat{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:12px 16px;backdrop-filter:blur(8px)}
 .stat b{display:block;font-size:clamp(1.4rem,3.4vw,2rem);font-weight:800;line-height:1.1;letter-spacing:-.02em}
 .stat span{font-size:.78rem;opacity:.9}
+.barra-total{position:relative;z-index:1;height:8px;border-radius:4px;background:rgba(255,255,255,.35);margin-top:14px;overflow:hidden}
+.barra-total i{display:block;height:100%;background:#fff;width:0;border-radius:4px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
 
 /* SEARCH */
 .cercabar{position:sticky;top:0;z-index:20;padding:14px 0 6px;margin-top:6px;
@@ -144,6 +146,7 @@ body{background:#fff;font-size:11px}main{padding:0}.card{box-shadow:none;border:
   <div class="stat"><b>18</b><span>classes</span></div>
   <div class="stat"><b id="st-lliures">…</b><span>franges lliures</span></div>
  </div>
+ <div class="barra-total" id="barra-total"><i></i></div>
 </header>
 
 <div class="cercabar"><div class="cerca-wrap">
@@ -245,9 +248,13 @@ async function mostra(cls){document.querySelectorAll('button.cls').forEach(b=>b.
   if(b){b.classList.remove('carrega');const pct=Math.round(d.n/(d.n+d.lliures||1)*100);
    b.querySelector('small').textContent=d.n+' entrevistes · '+d.lliures+' lliures';
    
+   b.querySelector('.barra').title=pct+'%';
    requestAnimationFrame(()=>b.querySelector('.barra i').style.width=pct+'%')}}
  document.getElementById('st-total').textContent=total;
  document.getElementById('st-lliures').textContent=lliures;
+ const pctT=Math.round(total/(total+lliures||1)*100);
+ const bt=document.getElementById('barra-total');bt.title=pctT+'%';
+ requestAnimationFrame(()=>bt.querySelector('i').style.width=pctT+'%');
  const inicial=decodeURIComponent(location.hash.slice(1));if(LINKS[inicial])mostra(inicial)})();
 
 let timer;
