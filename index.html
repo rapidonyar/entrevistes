@@ -228,10 +228,10 @@ async function mostra(cls){document.querySelectorAll('button.cls').forEach(b=>b.
      doc.setFont('helvetica','bold');doc.setTextColor(6,78,59);
      doc.text(abrev(f.quan).replace(/<[^>]+>/g,''),16,y);
      doc.setFont('helvetica','normal');doc.setTextColor(20,35,28);
-     const nom=(!f.nom||f.nom=='-')?'lliure':f.nom;doc.text(nom,52,y);
+     const nom=(!f.nom||f.nom=='-')?'lliure':f.nom;doc.text(nom,60,y);
      if(f.tipus&&f.nom&&f.nom!='-'){doc.setFont('helvetica','bold');
       doc.setTextColor(f.tipus=='On'?4:4,f.tipus=='On'?95:120,f.tipus=='On'?70:87);
-      doc.text(f.tipus,52+doc.getTextWidth(nom)+4,y)}
+      doc.text(f.tipus,60+doc.getTextWidth(nom)+4,y)}
      y+=7.4;if(y>282){doc.addPage();y=16}}
     doc.save('entrevistes-'+cls+'.pdf');e.target.textContent='📄 Desa com a PDF'};
    document.getElementById('copia').onclick=async e=>{await navigator.clipboard.writeText(location.href);e.target.textContent='✅ Enllaç copiat'};
