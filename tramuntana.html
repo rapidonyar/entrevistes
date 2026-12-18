@@ -73,6 +73,8 @@ h1{margin:.5rem 0 .2rem;font-size:clamp(2rem,5.5vw,3.4rem);font-weight:800;lette
 .lliure{opacity:.65;font-style:italic;color:var(--muted)}
 .tipus{background:var(--surface);border-radius:999px;padding:3px 11px;font-size:.78rem;font-weight:700;color:var(--brand)}
 .tipus.on{background:var(--brand);color:#fff}
+.cal{display:inline-grid;place-items:center;width:34px;height:34px;margin-left:8px;border-radius:50%;background:var(--surface);border:1px solid var(--line);text-decoration:none;font-size:1rem;vertical-align:middle}
+.cal:hover{transform:scale(1.08)}
 @media(max-width:700px){.finestres{grid-template-columns:1fr}.fila{grid-template-columns:1fr auto}.quan{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><main>
@@ -121,6 +123,20 @@ function parseCSV(txt){const files=[];let fila=[],camp='',q=false;
   else if(c=='\n'||c=='\r'){if(c=='\r'&&txt[i+1]=='\n')i++;fila.push(camp);camp='';files.push(fila);fila=[]}
   else camp+=c}
  if(camp||fila.length){fila.push(camp);files.push(fila)}return files}
+function enllacCal(cls,f){
+ const m=f.quan.match(/(\d{1,2})\/(\d{1,2})[^0-9]*(\d{1,2})\.(\d{2})\s*-\s*(\d{1,2})\.(\d{2})/);
+ if(!m)return '';
+ const ara=new Date();let any=ara.getFullYear();
+ const dia=+m[1],mes=+m[2];
+ if(new Date(any,mes-1,dia)<new Date(ara.getFullYear(),ara.getMonth(),ara.getDate()))any++;
+ const p2=n=>String(n).padStart(2,'0');
+ const ini=any+p2(mes)+p2(dia)+'T'+p2(+m[3])+m[4]+'00';
+ const fi=any+p2(mes)+p2(dia)+'T'+p2(+m[5])+m[6]+'00';
+ const titol='Entrevista '+cls+' – '+f.nom;
+ const detalls='Entrevista amb la tutoria de '+cls+' a El Bosc de la Pabordia.'+(f.tipus?' Modalitat: '+(f.tipus=='On'?'en línia':'presencial')+'.':'');
+ return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(titol)+
+  '&dates='+ini+'/'+fi+'&details='+encodeURIComponent(detalls)+'&location='+encodeURIComponent('El Bosc de la Pabordia');
+}
 async function mostra(cls){
  const fin=document.getElementById('finestra'),det=document.getElementById('detall');
  det.style.setProperty('--c',COLOR[cls]);
@@ -142,7 +158,9 @@ async function mostra(cls){
    const lliure=!f.nom||f.nom=='-';
    blocs[blocs.length-1].html.push('<div class="fila dia'+Math.min(7,dies.indexOf(d))+'"><span class="quan">'+esc(abrev(f.quan))+'</span>'+
    '<span'+(lliure?' class="lliure"':'')+'>'+(lliure?'lliure':esc(f.nom))+'</span>'+
-   '<span>'+(f.tipus&&!lliure?'<span class="tipus'+(f.tipus=='On'?' on':'')+'">'+esc(f.tipus)+'</span>':'')+'</span></div>')});
+   '<span>'+(f.tipus&&!lliure?'<span class="tipus'+(f.tipus=='On'?' on':'')+'">'+esc(f.tipus)+'</span>':'')+
+   (!lliure&&enllacCal(cls,f)?'<a class="cal" target="_blank" rel="noopener" title="Guarda l’entrevista al calendari" aria-label="Guarda l’entrevista al calendari" href="'+enllacCal(cls,f)+'">📅</a>':'')+
+   '</span></div>')});
   det.innerHTML='<div class="det-head"><h2><span class="badge" style="background:'+COLOR[cls]+';color:#fff">'+esc(cls)+'</span><span>'+esc(titol.replace(/^[^.]*\.\s*/,''))+'</span></h2>'+
    '<button class="tanca" id="tanca" aria-label="Tanca">✕</button></div>'+
    '<p class="meta">'+franges.length+' franges · '+(franges.length-demanades)+' lliures</p>'+

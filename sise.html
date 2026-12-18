@@ -159,7 +159,7 @@ async function mostra(cls){
    blocs[blocs.length-1].html.push('<div class="fila dia'+Math.min(7,dies.indexOf(d))+'"><span class="quan">'+esc(abrev(f.quan))+'</span>'+
    '<span'+(lliure?' class="lliure"':'')+'>'+(lliure?'lliure':esc(f.nom))+'</span>'+
    '<span>'+(f.tipus&&!lliure?'<span class="tipus'+(f.tipus=='On'?' on':'')+'">'+esc(f.tipus)+'</span>':'')+
-   (cls=='6èB'&&!lliure&&enllacCal(cls,f)?'<a class="cal" target="_blank" rel="noopener" title="Guarda l’entrevista al calendari" aria-label="Guarda l’entrevista al calendari" href="'+enllacCal(cls,f)+'">📅</a>':'')+
+   (!lliure&&enllacCal(cls,f)?'<a class="cal" target="_blank" rel="noopener" title="Guarda l’entrevista al calendari" aria-label="Guarda l’entrevista al calendari" href="'+enllacCal(cls,f)+'">📅</a>':'')+
    '</span></div>')});
   det.innerHTML='<div class="det-head"><h2><span class="badge" style="background:'+COLOR[cls]+';color:#fff">'+esc(cls)+'</span><span>'+esc(titol.replace(/^[^.]*\.\s*/,''))+'</span></h2>'+
    '<button class="tanca" id="tanca" aria-label="Tanca">✕</button></div>'+
