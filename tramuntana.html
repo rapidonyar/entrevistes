@@ -151,7 +151,7 @@ async function mostra(cls){
   if(txt===null)throw 0;
   const files=parseCSV(txt);
   const titol=(files.find(f=>f.some(c=>c.trim()))||[]).find(c=>c.trim())||cls;
-  const franges=files.slice(1).filter(f=>f[1]&&f[1].trim()).map(f=>({quan:f[1].trim(),nom:(f[2]||'').trim(),tipus:(f[3]||'').trim()}));
+  const franges=files.slice(1).filter(f=>f[1]&&/\d{1,2}\/\d{1,2}/.test(f[1])).map(f=>({quan:f[1].trim(),nom:(f[2]||'').trim(),tipus:(f[3]||'').trim()}));
   const demanades=franges.filter(f=>f.nom&&f.nom!='-').length;
   const dies=[...new Set(franges.map(f=>f.quan.split(',')[0]))];
   const blocs=[];franges.forEach(f=>{const d=f.quan.split(',')[0];
