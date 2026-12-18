@@ -84,8 +84,8 @@ async function mostra(cls){document.querySelectorAll('button.cls').forEach(b=>b.
 (async()=>{let total=0,lliures=0,max=0;const res={};
  for(const cls of Object.keys(LINKS)){try{const d=await dades(cls);res[cls]=d;total+=d.n;lliures+=d.lliures;max=Math.max(max,d.n)}catch(e){}}
  for(const [cls,d] of Object.entries(res)){const b=document.querySelector('button[data-cls="'+cls+'"]');
-  if(b){b.querySelector('small').textContent=d.n+' entrevistes · '+d.lliures+' lliures';
-  b.querySelector('.barra i').style.width=Math.round(d.n/max*100)+'%'}}
+  if(b){b.querySelector('small').textContent=d.n+' entrevistes · '+d.lliures+' lliures · '+Math.round(d.n/(d.n+d.lliures)*100)+'% ocupació';
+  b.querySelector('.barra i').style.width=Math.round(d.n/(d.n+d.lliures)*100)+'%'}}
  document.getElementById('st-total').textContent=total;
  document.getElementById('st-lliures').textContent=lliures;
  const inicial=decodeURIComponent(location.hash.slice(1));if(LINKS[inicial])mostra(inicial)})();
