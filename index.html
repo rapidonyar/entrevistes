@@ -70,7 +70,7 @@ button.cls:focus-visible{outline:3px solid var(--c);outline-offset:2px}
 button.cls.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 8%,var(--surface))}
 button.cls .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 button.cls .nom{font-size:1.5rem;font-weight:800;letter-spacing:-.02em}
-button.cls .pct{font-size:.74rem;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);padding:3px 9px;border-radius:999px}
+button.cls .pct{font-size:.74rem;font-weight:700;color:color-mix(in srgb,var(--c) 55%,#000);background:color-mix(in srgb,var(--c) 14%,transparent);padding:3px 9px;border-radius:999px}
 button.cls small{display:block;color:var(--muted);margin-top:4px;font-size:.85rem}
 .barra{height:7px;border-radius:4px;background:var(--soft);margin-top:12px;overflow:hidden}
 .barra i{display:block;height:100%;background:var(--c);width:0;border-radius:4px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
@@ -78,7 +78,7 @@ button.cls small{display:block;color:var(--muted);margin-top:4px;font-size:.85re
 @keyframes sk{to{background-position:-200% 0}}
 
 /* DETAIL */
-#finestra{border:0;padding:0;background:transparent;width:min(920px,94vw);max-height:92vh}
+#finestra{color:var(--ink);border:0;padding:0;background:transparent;width:min(920px,94vw);max-height:92vh}
 #finestra::backdrop{background:rgba(4,32,24,.55);backdrop-filter:blur(3px)}
 #finestra .card{margin:0;max-height:92vh;overflow:auto}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:clamp(18px,3vw,32px);margin-top:30px;
@@ -87,6 +87,7 @@ button.cls small{display:block;color:var(--muted);margin-top:4px;font-size:.85re
 .det-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between}
 .det-head h2{margin:0;font-size:clamp(1.25rem,3vw,1.7rem);letter-spacing:-.02em;display:flex;align-items:center;gap:12px}
 .badge{display:inline-grid;place-items:center;min-width:48px;height:48px;padding:0 12px;border-radius:14px;color:#fff;background:var(--c,var(--brand));font-weight:800}
+.badge.clar{color:#14231c}
 .meta{color:var(--muted);margin:.3rem 0 14px}
 .filtre{font:inherit;font-weight:600;font-size:.85rem;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
 .filtre[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
@@ -113,7 +114,7 @@ button.cls small{display:block;color:var(--muted);margin-top:4px;font-size:.85re
 .fila.avui{background:#fff6dc;border-color:#f3d36b}
 @media(prefers-color-scheme:dark){.fila.avui{background:#3a3012;border-color:#8a7220}}
 .fila .avui-tag{font-size:.65rem;font-weight:800;letter-spacing:.08em;background:#f59e0b;color:#fff;padding:2px 8px;border-radius:999px;margin-left:8px;vertical-align:middle}
-.cl{font-weight:800;color:var(--c,var(--brand))}
+.cl{font-weight:800;color:color-mix(in srgb,var(--c,var(--brand)) 70%,#000)}
 .tipus{background:var(--soft);border-radius:999px;padding:3px 11px;font-size:.78rem;font-weight:700;color:var(--brand);white-space:nowrap}
 .tipus.on{background:var(--brand);color:#fff}
 .accions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
