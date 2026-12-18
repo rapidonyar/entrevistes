@@ -211,11 +211,30 @@ async function mostra(cls){document.querySelectorAll('button.cls').forEach(b=>b.
   det.innerHTML='<h2 class="print-titol">ENTREVISTES '+esc(cls)+'</h2><div class="det-head"><h2><span class="badge">'+esc(cls)+'</span><span>'+esc(d.titol.replace(/^[^.]*\.\s*/,''))+'</span></h2>'+
    '<button class="filtre" id="filtre" aria-pressed="'+nomesLliures+'">Només franges lliures</button></div>'+
    '<p class="meta">'+d.files.length+' franges · '+d.lliures+' lliures</p><div id="llistat"></div>'+
-   '<div class="accions"><button onclick="window.print()">🖨️ Imprimeix</button><button onclick="window.print()">📄 Desa com a PDF</button>'+
+   '<div class="accions"><button onclick="window.print()">🖨️ Imprimeix</button><button id="pdf">📄 Desa com a PDF</button>'+
    '<button id="copia">🔗 Copia l’enllaç d’aquesta classe</button></div>';
   pinta();
   document.getElementById('filtre').onclick=e=>{nomesLliures=!nomesLliures;e.currentTarget.setAttribute('aria-pressed',nomesLliures);pinta()};
-  document.getElementById('copia').onclick=async e=>{await navigator.clipboard.writeText(location.href);e.target.textContent='✅ Enllaç copiat'};
+  document.getElementById('pdf').onclick=async e=>{e.target.textContent='⏳ Generant PDF…';
+    if(!window.jspdf){await new Promise((res,rej)=>{const sc=document.createElement('script');
+     sc.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)})}
+    const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});
+    const tons=[[238,247,240],[220,240,226],[196,230,207],[169,220,185],[142,209,163],[114,196,140],[85,182,118],[58,167,95]];
+    const dies=[...new Set(d.files.map(dataDe))];
+    doc.setFont('helvetica','bold');doc.setFontSize(16);doc.text('ENTREVISTES '+cls,14,16);
+    let y=24;doc.setFontSize(10.5);
+    for(const f of d.files){const t=tons[Math.min(7,dies.indexOf(dataDe(f)))];
+     doc.setFillColor(t[0],t[1],t[2]);doc.roundedRect(14,y-4.2,182,6.4,1.2,1.2,'F');
+     doc.setFont('helvetica','bold');doc.setTextColor(6,78,59);
+     doc.text(abrev(f.quan).replace(/<[^>]+>/g,''),16,y);
+     doc.setFont('helvetica','normal');doc.setTextColor(20,35,28);
+     const nom=(!f.nom||f.nom=='-')?'lliure':f.nom;doc.text(nom,52,y);
+     if(f.tipus&&f.nom&&f.nom!='-'){doc.setFont('helvetica','bold');
+      doc.setTextColor(f.tipus=='On'?4:4,f.tipus=='On'?95:120,f.tipus=='On'?70:87);
+      doc.text(f.tipus,52+doc.getTextWidth(nom)+4,y)}
+     y+=7.4;if(y>282){doc.addPage();y=16}}
+    doc.save('entrevistes-'+cls+'.pdf');e.target.textContent='📄 Desa com a PDF'};
+   document.getElementById('copia').onclick=async e=>{await navigator.clipboard.writeText(location.href);e.target.textContent='✅ Enllaç copiat'};
   det.scrollIntoView({behavior:'smooth',block:'start'});
  }catch(e){det.innerHTML='<p id="estat">No s’ha pogut carregar '+esc(cls)+'. Torna-ho a provar.</p>'}}
 
