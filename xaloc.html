@@ -1,19 +1,19 @@
 <!DOCTYPE html><html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#4a0e18"><title>Xaloc · Entrevistes Bosc</title>
+<meta name="theme-color" content="#1c2b22"><title>Xaloc · Entrevistes Bosc</title>
 <link rel="icon" href="logo.svg?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fbf5f1;--surface:#fff;--ink:#2b1317;--muted:#82666d;--line:#f0e1da;--soft:#f9ece6;--brand:#9f2a3c;--brand-d:#4a0e18;--c:#d4552f;
+:root{--bg:#fafafa;--surface:#fff;--ink:#27272a;--muted:#71717a;--line:#e4e4e7;--soft:#f0f0ee;--brand:#14532d;--brand-d:#1c2b22;--c:#15803d;
 --shadow:0 1px 2px rgba(74,14,24,.06),0 10px 28px rgba(74,14,24,.09);--shadow-h:0 2px 4px rgba(74,14,24,.08),0 18px 40px rgba(74,14,24,.17);
 font:16px/1.5 "Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink)}
-@media(prefers-color-scheme:dark){:root{--bg:#160a0d;--surface:#231115;--ink:#f7ebe7;--muted:#b99ba2;--line:#3a2227;--soft:#2c171c;--shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.3);--shadow-h:0 2px 4px rgba(0,0,0,.5),0 18px 40px rgba(0,0,0,.45)}}
+@media(prefers-color-scheme:dark){:root{--bg:#111113;--surface:#1c1c1f;--ink:#f4f4f5;--muted:#a1a1aa;--line:#2e2e33;--soft:#232326;--shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.3);--shadow-h:0 2px 4px rgba(0,0,0,.5),0 18px 40px rgba(0,0,0,.45)}}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg)}
 main{max-width:1000px;margin:auto;padding:0 clamp(14px,3vw,28px) 40px}
 
 /* HERO */
 header{position:relative;overflow:hidden;margin:clamp(10px,2vw,22px) 0 0;border-radius:28px;color:#fff;padding:clamp(24px,4vw,44px);
-background:radial-gradient(600px 300px at 90% -10%,rgba(255,170,110,.5),transparent 60%),radial-gradient(500px 300px at 0% 110%,rgba(251,191,36,.22),transparent 60%),linear-gradient(135deg,#3a0a14,#7f1d2d 55%,#c2503a);
+background:radial-gradient(600px 300px at 90% -10%,rgba(255,170,110,.5),transparent 60%),radial-gradient(500px 300px at 0% 110%,rgba(251,191,36,.22),transparent 60%),linear-gradient(135deg,#101a14,#052e16 55%,#166534);
 box-shadow:0 20px 50px rgba(74,14,24,.3)}
 header::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;background-image:radial-gradient(#fff 1.2px,transparent 1.2px);background-size:22px 22px}
 .hero{position:relative;z-index:1;display:flex;gap:clamp(16px,3vw,28px);align-items:center;flex-wrap:wrap}
@@ -66,10 +66,10 @@ h1{margin:.5rem 0 .2rem;font-size:clamp(2rem,5.5vw,3.4rem);font-weight:800;lette
 .bloc-dia{border:1.5px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:14px}
 .fila{display:grid;grid-template-columns:auto 1fr auto;gap:6px 16px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
 .fila:last-child{border-bottom:0}
-.fila.dia0{background:#fdf4ef}.fila.dia1{background:#fae7dd}.fila.dia2{background:#f6d8ca}.fila.dia3{background:#f1c7b5}.fila.dia4{background:#ecb59f}.fila.dia5{background:#e4a089}.fila.dia6{background:#da8a71}.fila.dia7{background:#cf745a}
-@media(prefers-color-scheme:dark){.fila.dia0{background:#251216}.fila.dia1{background:#2d1519}.fila.dia2{background:#36191d}.fila.dia3{background:#401d22}.fila.dia4{background:#4a2228}.fila.dia5{background:#55272d}.fila.dia6{background:#602d33}.fila.dia7{background:#6c333a}}
+.fila.dia0{background:#f0fdf4}.fila.dia1{background:#dcfce7}.fila.dia2{background:#bbf7d0}.fila.dia3{background:#86efac}.fila.dia4{background:#4ade80}.fila.dia5{background:#22c55e}.fila.dia6{background:#16a34a}.fila.dia7{background:#15803d}
+@media(prefers-color-scheme:dark){.fila.dia0{background:#14201a}.fila.dia1{background:#1a2b21}.fila.dia2{background:#21382a}.fila.dia3{background:#2a4634}.fila.dia4{background:#33553f}.fila.dia5{background:#3d654a}.fila.dia6{background:#487556}.fila.dia7{background:#548662}}
 .quan{font-weight:700;color:var(--brand-d);white-space:nowrap;font-variant-numeric:tabular-nums}
-@media(prefers-color-scheme:dark){.quan{color:#fdba9b}}
+@media(prefers-color-scheme:dark){.quan{color:#bbf7d0}}
 .lliure{opacity:.65;font-style:italic;color:var(--muted)}
 .tipus{background:var(--surface);border-radius:999px;padding:3px 11px;font-size:.78rem;font-weight:700;color:var(--brand)}
 .tipus.on{background:var(--brand);color:#fff}
@@ -95,7 +95,7 @@ h1{margin:.5rem 0 .2rem;font-size:clamp(2rem,5.5vw,3.4rem);font-weight:800;lette
   </div>
  </section>
 
- <section class="classe" style="--c:#8a3a6d">
+ <section class="classe" style="--c:#0f766e">
   <div class="cap"><div class="badge">B</div><div><h2>Xaloc B</h2><small>Escull què vols fer</small></div></div>
   <div class="opcions">
    <a class="op primari" href="https://docs.google.com/forms/d/e/1FAIpQLSdxQE_EnvGSwu9rYRmahXYIDnMPJK0c3G_a_Z85IxDT9TxEsg/viewform?usp=sf_link">
@@ -114,7 +114,7 @@ Si vols reportar una incidència amb l’aplicació pots fer-ho al correu:
 <dialog id="finestra"><div id="detall"></div></dialog>
 </main><script>
 const RESP={XalA:'https://docs.google.com/spreadsheets/d/e/2PACX-1vQ38PX3P-ieGJrcTc7StZdg8H5VmEeQKOAvI0GFUF7PhzHe6Pf9O84UFjXVUqgHWeaGWE6QL5T7fePF/pubhtml?gid=668060144&single=true',XalB:'https://docs.google.com/spreadsheets/d/e/2PACX-1vT3Cssm5En0jT3SE8Yb3ZUouZk5U7rodXYlnZyIBpQIe8M98g4mSTDkkD2bMS52jLiXoqJGDpEIjMYQ/pubhtml?gid=432030036&single=true'};
-const COLOR={XalA:'#d4552f',XalB:'#8a3a6d'};
+const COLOR={XalA:'#15803d',XalB:'#0f766e'};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const abrev=q=>q.replace(/DILLUNS/i,'dl').replace(/DIMARTS/i,'dm').replace(/DIMECRES/i,'dx').replace(/DIJOUS/i,'dj').replace(/DIVENDRES/i,'dv');
 function parseCSV(txt){const files=[];let fila=[],camp='',q=false;
