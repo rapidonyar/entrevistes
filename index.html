@@ -211,7 +211,7 @@ async function mostra(cls){document.querySelectorAll('button.cls').forEach(b=>b.
   det.innerHTML='<h2 class="print-titol">ENTREVISTES '+esc(cls)+'</h2><div class="det-head"><h2><span class="badge">'+esc(cls)+'</span><span>'+esc(d.titol.replace(/^[^.]*\.\s*/,''))+'</span></h2>'+
    '<button class="filtre" id="filtre" aria-pressed="'+nomesLliures+'">Només franges lliures</button></div>'+
    '<p class="meta">'+d.files.length+' franges · '+d.lliures+' lliures</p><div id="llistat"></div>'+
-   '<div class="accions"><button onclick="window.print()">🖨️ Imprimeix</button>'+
+   '<div class="accions"><button onclick="window.print()">🖨️ Imprimeix</button><button onclick="window.print()">📄 Desa com a PDF</button>'+
    '<button id="copia">🔗 Copia l’enllaç d’aquesta classe</button></div>';
   pinta();
   document.getElementById('filtre').onclick=e=>{nomesLliures=!nomesLliures;e.currentTarget.setAttribute('aria-pressed',nomesLliures);pinta()};
