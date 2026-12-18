@@ -4,7 +4,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f8f5;--surface:#fff;--ink:#14231c;--muted:#61766b;--line:#e3ece6;--soft:#eef5f0;--brand:#047857;--brand-d:#064e3b;--c:#0ea5e9;
+:root{--bg:#f4f8f5;--surface:#fff;--ink:#14231c;--muted:#61766b;--line:#e3ece6;--soft:#eef5f0;--brand:#047857;--brand-d:#064e3b;--c:#22c55e;
 --shadow:0 1px 2px rgba(6,78,59,.06),0 10px 28px rgba(6,78,59,.08);--shadow-h:0 2px 4px rgba(6,78,59,.08),0 18px 40px rgba(6,78,59,.15);
 font:16px/1.5 "Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink)}
 @media(prefers-color-scheme:dark){:root{--bg:#0c1511;--surface:#13201a;--ink:#e8f2ec;--muted:#93a99d;--line:#22342b;--soft:#182a21;--shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.3);--shadow-h:0 2px 4px rgba(0,0,0,.5),0 18px 40px rgba(0,0,0,.45)}}
@@ -93,7 +93,7 @@ h1{margin:.5rem 0 .2rem;font-size:clamp(2rem,5.5vw,3.4rem);font-weight:800;lette
   </div>
  </section>
 
- <section class="classe" style="--c:#6366f1">
+ <section class="classe" style="--c:#15803d">
   <div class="cap"><div class="badge">B</div><div><h2>Xaloc B</h2><small>Escull què vols fer</small></div></div>
   <div class="opcions">
    <a class="op primari" href="https://docs.google.com/forms/d/e/1FAIpQLSdxQE_EnvGSwu9rYRmahXYIDnMPJK0c3G_a_Z85IxDT9TxEsg/viewform?usp=sf_link">
@@ -104,14 +104,14 @@ h1{margin:.5rem 0 .2rem;font-size:clamp(2rem,5.5vw,3.4rem);font-weight:800;lette
  </section>
 </div>
 
-<p class="nota">Omple el formulari i podràs consultar-lo poc després a les respostes.<br><br>
+<p class="nota">Omple el formulari i podràs consultar-lo <b>poc després</b> (tingues paciència) a les respostes.<br><br>
 Si vols reportar una incidència amb l’aplicació pots fer-ho al correu:
 <a href="mailto:entrevistes@escolaelboscdelapabordia.cat">entrevistes@escolaelboscdelapabordia.cat</a></p>
 
 <dialog id="finestra"><div id="detall"></div></dialog>
 </main><script>
 const RESP={XalA:'https://docs.google.com/spreadsheets/d/e/2PACX-1vQ38PX3P-ieGJrcTc7StZdg8H5VmEeQKOAvI0GFUF7PhzHe6Pf9O84UFjXVUqgHWeaGWE6QL5T7fePF/pubhtml?gid=668060144&single=true',XalB:'https://docs.google.com/spreadsheets/d/e/2PACX-1vT3Cssm5En0jT3SE8Yb3ZUouZk5U7rodXYlnZyIBpQIe8M98g4mSTDkkD2bMS52jLiXoqJGDpEIjMYQ/pubhtml?gid=432030036&single=true'};
-const COLOR={XalA:'#0ea5e9',XalB:'#6366f1'};
+const COLOR={XalA:'#22c55e',XalB:'#15803d'};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const abrev=q=>q.replace(/DILLUNS/i,'dl').replace(/DIMARTS/i,'dm').replace(/DIMECRES/i,'dx').replace(/DIJOUS/i,'dj').replace(/DIVENDRES/i,'dv');
 function parseCSV(txt){const files=[];let fila=[],camp='',q=false;
