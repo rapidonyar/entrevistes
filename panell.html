@@ -1,0 +1,95 @@
+<!DOCTYPE html><html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panell de control · Entrevistes Bosc</title><link rel="icon" href="logo.svg?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f8f5;--surface:#fff;--ink:#14231c;--muted:#61766b;--line:#e3ece6;--soft:#eef5f0;--brand:#047857;--brand-d:#064e3b;font:16px/1.5 "Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink)}
+@media(prefers-color-scheme:dark){:root{--bg:#0c1511;--surface:#13201a;--ink:#e8f2ec;--muted:#93a99d;--line:#22342b;--soft:#182a21}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg)}main{max-width:1080px;margin:auto;padding:0 clamp(14px,3vw,28px) 40px}
+header{position:relative;overflow:hidden;margin:clamp(10px,2vw,22px) 0 0;border-radius:28px;color:#fff;
+  padding:clamp(24px,4vw,44px);
+  background:
+   radial-gradient(600px 300px at 90% -10%,rgba(94,234,212,.45),transparent 60%),
+   radial-gradient(500px 300px at 0% 110%,rgba(250,204,21,.22),transparent 60%),
+   linear-gradient(135deg,#052e22,#047857 60%,#0d9488);
+  box-shadow:0 20px 50px rgba(6,78,59,.28)}
+header::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;
+  background-image:radial-gradient(#fff 1.2px,transparent 1.2px);background-size:22px 22px}
+.hero{position:relative;z-index:1;display:flex;gap:clamp(16px,3vw,28px);align-items:center;flex-wrap:wrap}
+.hero img{width:clamp(96px,16vw,140px);border-radius:22px;background:rgba(255,255,255,.12);padding:6px;
+  border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(6px)}
+h1{margin:.5rem 0 .2rem;font-size:clamp(2rem,5.5vw,3.4rem);font-weight:800;letter-spacing:-.035em;line-height:1.05}
+.sub{margin:0;opacity:.9;max-width:46ch}
+.barra-total{position:relative;z-index:1;height:8px;border-radius:4px;background:rgba(255,255,255,.35);margin-top:14px;overflow:hidden}
+.barra-total i{display:block;height:100%;background:#fff;border-radius:4px}
+h1{margin:0;font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.02em}.sub{opacity:.92;margin:.3rem 0 0}
+.stats{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}.stat{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:12px 16px}.stat b{display:block;font-size:clamp(1.4rem,3.4vw,2rem);font-weight:800;line-height:1.1;letter-spacing:-.02em}.stat span{font-size:.78rem;opacity:.9}
+h2{margin:30px 0 12px;font-size:.85rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+.grup{margin-top:26px}.grup h2{margin:0 0 10px}
+.parell{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.parell.sis{grid-template-columns:repeat(6,1fr)}
+@media(max-width:700px){.parell,.parell.sis{grid-template-columns:1fr 1fr;gap:10px}}
+.card{--c:#047857;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:20px;padding:16px;box-shadow:0 8px 24px rgba(6,78,59,.07)}
+.card.alarma{border:2px solid #dc2626;background:color-mix(in srgb,#dc2626 8%,var(--surface))}
+.nom{font-size:1.3rem;font-weight:800}.dades{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+.dades b{display:inline;font-size:1.05rem}.dades span{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.cap{display:flex;justify-content:space-between;align-items:center}
+.form-ico{text-decoration:none;font-size:1.25rem;line-height:1;padding:4px}
+.entr{margin-top:6px;color:var(--muted)}.entr b{color:var(--ink);font-size:1.15rem}
+.alarmes{display:flex;gap:10px;margin-top:12px}
+.card{position:relative}.fam-ico{position:absolute;right:14px;bottom:10px;text-decoration:none;font-size:1.35rem;line-height:1}
+.rodona{width:18px;height:18px;border-radius:50%;background:#22c55e;box-shadow:inset 0 -2px 4px rgba(0,0,0,.25);cursor:help}
+.rodona.vermella{background:#dc2626}
+a.btn{display:inline-block;margin-top:14px;font-weight:700;color:var(--brand);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:var(--soft)}
+.nivells{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.barra{height:7px;border-radius:4px;background:var(--soft);margin-top:10px;overflow:hidden}.barra i{display:block;height:100%;background:var(--c,var(--brand))}
+.enllacos{display:flex;gap:10px;flex-wrap:wrap}footer{color:var(--muted);font-size:.85rem;margin-top:24px}
+@media(max-width:700px){.grid,.nivells{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr);gap:8px}}
+</style></head><body><main>
+<header>
+ <div class="hero">
+  <img src="logo.svg?v=3" alt="Logo entrevistes: tres persones assegudes en una taula">
+  <div>
+   <h1>Panell de control</h1>
+   <p class="sub">El Bosc de la Pabordia · Entrevistes</p>
+  </div>
+ </div>
+ <div class="stats"><div class="stat"><b id="t-entr"></b><span>entrevistes demanades</span></div>
+<div class="stat"><b>18</b><span>classes</span></div>
+<div class="stat"><b id="t-fam"></b><span>famílies</span></div></div>
+ <div class="barra-total" id="barra-total"><i></i></div>
+</header>
+<h2>Classes · formulari, entrevistes i alarmes</h2><div id="classes"></div>
+<h2>Enllaços generals</h2><div class="enllacos">
+<a class="btn" href="https://ja.cat/entboscclaustre">Enllaç claustre</a>
+<a class="btn" href="https://ja.cat/entboscctrl">Enllaç panell de control</a></div>
+<footer>Dades del full «Panell control» a 18 de desembre de 2026.</footer>
+</main><script>
+const COLORS={Xal:'#0ea5e9',Pon:'#f59e0b',Tram:'#8b5cf6','1r':'#10b981','2n':'#06b6d4','3r':'#3b82f6','4t':'#ec4899','5è':'#f97316','6è':'#ef4444'};
+const colorDe=n=>COLORS[Object.keys(COLORS).find(k=>n.startsWith(k))]||'#047857';
+const FILES=[['Educació Infantil: Xaloc a Tramuntana',['XalA','XalB','PonA','PonB','TramA','TramB']],
+['Cicle inicial: 1r i 2n',['1rA','1rB','2nA','2nB']],['Cicle mitjà: 3r i 4t',['3rA','3rB','4tA','4tB']],
+['Cicle superior: 5è i 6è',['5èA','5èB','6èA','6èB']]];
+const D={"classes": [{"name": "XalA", "form": "https://docs.google.com/forms/d/1fg0lPVTpu3o_bSMuThCOdX1JyN_ZzXOhkuZXLVvbEmU/edit", "entr": 14, "dup": 0, "fam": 16, "fr": 16, "al": 0}, {"name": "XalB", "form": "https://docs.google.com/forms/d/1d45ayW4x7_E1bGgyAqRiW4lUfkG0JDPwTzfx3ZrJLMI/edit", "entr": 16, "dup": 0, "fam": 16, "fr": 16, "al": 0}, {"name": "PonA", "form": "https://docs.google.com/forms/d/1U-lQ-CGqCDKkoWkKXX8OMY0pt7_Buc5jjf0dyJgvQLs/edit", "entr": 15, "dup": 0, "fam": 19, "fr": 19, "al": 0}, {"name": "PonB", "form": "https://docs.google.com/forms/d/1uaNeX1hB1teuWDWx87e2xUhWOWKo1OOe3VqG5awWvs8/edit", "entr": 18, "dup": 0, "fam": 20, "fr": 20, "al": 0}, {"name": "TramA", "form": "https://docs.google.com/forms/d/1SvuDAjC7uR32tQbeyLpgTM-3BAqvX4B6gbCkAiJXy14/edit", "entr": 18, "dup": 0, "fam": 20, "fr": 20, "al": 0}, {"name": "TramB", "form": "https://docs.google.com/forms/d/1Bz2CzzHyuNcEgz5_A35iKliayE4-u2Ff8oeforqgP2Q/edit", "entr": 21, "dup": 0, "fam": 22, "fr": 22, "al": 0}, {"name": "1rA", "form": "https://docs.google.com/forms/d/1zRbd9fnRBGGAdxf4UBe1g1N3bs7Xy6lKcaCZUzJoQcE/edit", "entr": 18, "dup": 0, "fam": 19, "fr": 19, "al": 0}, {"name": "1rB", "form": "https://docs.google.com/forms/d/1YvQ1fJd_C9xeF9PlwE5gXxgb-5r2l6hIJHiq6RgZKts/edit", "entr": 16, "dup": 0, "fam": 19, "fr": 19, "al": 0}, {"name": "2nA", "form": "https://docs.google.com/forms/d/1DBcePs2HMtZXZAAaGdixZky1-tjJphfRHUMnhoFvp4U/edit", "entr": 22, "dup": 0, "fam": 23, "fr": 23, "al": 0}, {"name": "2nB", "form": "https://docs.google.com/forms/d/10Z6En5XuUcnWXDmeXtBykQm5BNIh_j3CH42LE5MlVcQ/edit", "entr": 23, "dup": 0, "fam": 24, "fr": 24, "al": 0}, {"name": "3rA", "form": "https://docs.google.com/forms/d/1pspCz4mWSrcq3fiOivKdlzKf6GAQrqAgVvfPErcOMwE/edit", "entr": 22, "dup": 0, "fam": 23, "fr": 23, "al": 0}, {"name": "3rB", "form": "https://docs.google.com/forms/d/1Htonp8KN3aMmwM5AYKIpDt3SrWmTBhbtvJnqjRAQQQI/edit", "entr": 19, "dup": 0, "fam": 22, "fr": 22, "al": 0}, {"name": "4tA", "form": "https://docs.google.com/forms/d/1Flffn5qTVmEq4YU24rvPDGuI7WpUpKVtDdvHHU8uSf8/edit", "entr": 21, "dup": 0, "fam": 23, "fr": 23, "al": 0}, {"name": "4tB", "form": "https://docs.google.com/forms/d/1rLj6lry7BdDz1_Ug3pRlC74u9Lg8dWUps9HMcuHaRds/edit", "entr": 23, "dup": 0, "fam": 24, "fr": 24, "al": 0}, {"name": "5èA", "form": "https://docs.google.com/forms/d/18qQZReZb2FVO6QUlJW3DVX3RYDRCio0bZoTTynehwzE/edit", "entr": 23, "dup": 0, "fam": 25, "fr": 25, "al": 0}, {"name": "5èB", "form": "https://docs.google.com/forms/d/1ULT6CPVlahfdBMfHK70Yoc2h_DpX04EfK43KrTsnKrc/edit", "entr": 24, "dup": 0, "fam": 25, "fr": 25, "al": 0}, {"name": "6èA", "form": "https://docs.google.com/forms/d/1k-TshK45LWxE2HhNLE80OtJ9Vg23cJDpDaMmVLOk4FY/edit", "entr": 25, "dup": 0, "fam": 27, "fr": 27, "al": 0}, {"name": "6èB", "form": "https://docs.google.com/forms/d/1C5eBwkgU586mN_2ju6WYtaQ6dm9bOW1c9Pgv0ba7dac/edit", "entr": 22, "dup": 0, "fam": 25, "fr": 25, "al": 0}], "levels": [{"name": "Xal", "entr": 30, "pct": "93,8%", "link": "https://ja.cat/entboscxaloc"}, {"name": "Pon", "entr": 33, "pct": "84,6%", "link": "https://ja.cat/entboscponent"}, {"name": "Tram", "entr": 39, "pct": "92,9%", "link": "https://ja.cat/entbosctramuntana"}, {"name": "1r", "entr": 34, "pct": "89,5%", "link": "https://ja.cat/entbosc1r"}, {"name": "2n", "entr": 45, "pct": "95,7%", "link": "https://ja.cat/entbosc2n"}, {"name": "3r", "entr": 41, "pct": "91,1%", "link": "https://ja.cat/entbosc3r"}, {"name": "4t", "entr": 44, "pct": "93,6%", "link": "https://ja.cat/entbosc4t"}, {"name": "5è", "entr": 47, "pct": "94,0%", "link": "https://ja.cat/entbosc5e"}, {"name": "6è", "entr": 47, "pct": "90,4%", "link": "https://ja.cat/entbosc6e"}]};
+const totEntr=D.classes.reduce((s,c)=>s+c.entr,0),totFam=D.classes.reduce((s,c)=>s+c.fam,0);
+document.getElementById('t-entr').textContent=totEntr;
+document.getElementById('t-fam').textContent=totFam;
+const bt=document.getElementById('barra-total');
+bt.querySelector('i').style.width=(totEntr/totFam*100)+'%';
+bt.title=(totEntr/totFam*100).toFixed(0)+'%';
+const FAM={Xal:'https://ja.cat/entboscxaloc',Pon:'https://ja.cat/entboscponent',Tram:'https://ja.cat/entbosctramuntana','1r':'https://ja.cat/entbosc1r','2n':'https://ja.cat/entbosc2n','3r':'https://ja.cat/entbosc3r','4t':'https://ja.cat/entbosc4t','5è':'https://ja.cat/entbosc5e','6è':'https://ja.cat/entbosc6e'};
+const famDe=n=>FAM[Object.keys(FAM).find(k=>n.startsWith(k))];
+const perNom={};D.classes.forEach(c=>perNom[c.name]=c);
+document.getElementById('classes').innerHTML=FILES.map(([titol,noms])=>
+ '<section class="grup"><h2>'+titol+'</h2><div class="parell'+(noms.length>4?' sis':'')+'">'+
+ noms.map(n=>perNom[n]).map(c=>{
+ const alFam=c.fam>c.fr||c.al>0, alDup=c.dup>0;
+ return '<div class="card'+((alFam||alDup)?' alarma':'')+'" style="--c:'+colorDe(c.name)+'">'+
+ '<div class="cap"><span class="nom">'+c.name+'</span>'+
+ '<a class="form-ico" href="'+c.form+'" title="Formulari '+c.name+'" aria-label="Formulari '+c.name+'">📝</a></div>'+
+ '<div class="entr"><b>'+c.entr+'</b> entrevistes · '+(c.entr/c.fam*100).toFixed(1).replace('.',',')+'%</div>'+
+ '<a class="fam-ico" href="'+famDe(c.name)+'" title="Enllaç famílies '+c.name.slice(0,-1)+'" aria-label="Enllaç famílies '+c.name.slice(0,-1)+'">👨‍👩‍👧</a>'+
+ '<div class="alarmes">'+
+ '<span class="rodona'+(alFam?' vermella':'')+'" title="Famílies: '+c.fam+' · Franges: '+c.fr+'"></span>'+
+ '<span class="rodona'+(alDup?' vermella':'')+'" title="Duplicats: '+c.dup+'"></span>'+
+ '</div></div>'}).join('')+'</div></section>').join('');
+</script></body></html>
