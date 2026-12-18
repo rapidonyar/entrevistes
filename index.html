@@ -24,6 +24,7 @@ button.cls .nom{font-size:1.2rem;font-weight:800}button.cls small{display:block;
 table{width:100%;border-collapse:collapse}td,th{padding:9px 10px;border-bottom:1px solid #e6efe9;text-align:left}
 th{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:#40604f}
 tr.lliure td{color:#a7bcb0}tr.avui td{background:#fff7e0;font-weight:600}
+.dia0 td{background:#eef7f0}.dia1 td{background:#dcf0e2}.dia2 td{background:#c4e6cf}.dia3 td{background:#a9dcb9}.dia4 td{background:#8ed1a3}.dia5 td{background:#72c48c}.dia6 td{background:#55b676}.dia7 td{background:#3aa75f}
 .dia{font-weight:700;color:#064e3b;white-space:nowrap}.tipus.on{background:#065f46;color:#fff}.tipus{background:#e7f4ec;border-radius:999px;padding:1px 9px;font-size:.8rem;font-weight:700;color:#047857}
 .accions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .accions button{font:inherit;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid #cfe0d8;background:#fff;cursor:pointer}
@@ -67,9 +68,10 @@ for(const [nom,color,prefix] of NIVELLS){const g=document.createElement('section
   b.onclick=()=>mostra(cls);p.appendChild(b)}
  g.appendChild(p);grups.appendChild(g)}
 const avui=new Date();const avuiTxt=String(avui.getDate()).padStart(2,'0')+'/'+String(avui.getMonth()+1).padStart(2,'0');
-function taula(files,ambClasse){return '<table><thead><tr>'+(ambClasse?'<th>Classe</th>':'')+'<th>Dia i hora</th><th>Nen/a</th><th></th></tr></thead><tbody>'+
+function taula(files,ambClasse){const dies=[...new Set(files.map(f=>(f.quan.match(/\d{2}\/\d{2}/)||[''])[0]))];
+ return '<table><thead><tr>'+(ambClasse?'<th>Classe</th>':'')+'<th>Dia i hora</th><th>Nen/a</th><th></th></tr></thead><tbody>'+
  files.map(f=>{const cls=f.cls||'';const lliure=!f.nom||f.nom=='-';
-  return '<tr class="'+(lliure?'lliure':'')+(f.quan.includes(avuiTxt)?' avui':'')+'">'+(ambClasse?'<td><b>'+cls+'</b></td>':'')+
+  return '<tr class="dia'+Math.min(7,dies.indexOf((f.quan.match(/\d{2}\/\d{2}/)||[''])[0]))+(lliure?' lliure':'')+(f.quan.includes(avuiTxt)?' avui':'')+'">'+(ambClasse?'<td><b>'+cls+'</b></td>':'')+
   '<td class="dia">'+f.quan.replace(/DILLUNS/i,'dl').replace(/DIMARTS/i,'dm').replace(/DIMECRES/i,'dx').replace(/DIJOUS/i,'dj').replace(/DIVENDRES/i,'dv')+'</td><td>'+(lliure?'lliure':f.nom)+'</td><td>'+(f.tipus&&!lliure?'<span class="tipus'+(f.tipus=='On'?' on':'')+'">'+f.tipus+'</span>':'')+'</td></tr>'}).join('')+'</tbody></table>'}
 async function mostra(cls){document.querySelectorAll('button.cls').forEach(b=>b.classList.toggle('on',b.dataset.cls==cls));
  history.replaceState(null,'','#'+encodeURIComponent(cls));
