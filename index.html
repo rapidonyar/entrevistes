@@ -78,6 +78,9 @@ button.cls small{display:block;color:var(--muted);margin-top:4px;font-size:.85re
 @keyframes sk{to{background-position:-200% 0}}
 
 /* DETAIL */
+#finestra{border:0;padding:0;background:transparent;width:min(920px,94vw);max-height:92vh}
+#finestra::backdrop{background:rgba(4,32,24,.55);backdrop-filter:blur(3px)}
+#finestra .card{margin:0;max-height:92vh;overflow:auto}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:clamp(18px,3vw,32px);margin-top:30px;
   box-shadow:var(--shadow);scroll-margin-top:84px;animation:pop .35s ease}
 @keyframes pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
@@ -161,7 +164,7 @@ body{background:#fff;font-size:11px}main{padding:0}.card{box-shadow:none;border:
 </div></div>
 
 <div id="grups"></div>
-<div class="card" id="detall"><p id="estat">Prem una classe per veure’n els horaris.</p></div>
+<dialog id="finestra"><div class="card" id="detall"><p id="estat">Prem una classe per veure’n els horaris.</p></div></dialog>
 <footer>Dades en directe del full «Entrevistes Bosc». Si canvies horaris o noms al full, aquesta pàgina ho reflecteix sense tocar-la.</footer>
 </main><script>
 const LINKS={"XalA": "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ38PX3P-ieGJrcTc7StZdg8H5VmEeQKOAvI0GFUF7PhzHe6Pf9O84UFjXVUqgHWeaGWE6QL5T7fePF/pubhtml?gid=668060144&single=true", "PonA": "https://docs.google.com/spreadsheets/d/e/2PACX-1vS-qtw0003p_6Ep6pnvhOhGNSzTfAu9ewIqzik_mpzG42MnqsCDEvR7wRRz_vD1-0r_0g6IQNoEFUDz/pubhtml?gid=279325234&single=true", "TramA": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRlLUoaH84krB-C3ygrn9-pL_qGVC1VxtndGE6uzsK4LCAJp0GTZ8ALloHfwjeeiYfG6q1L8rTXkvPC/pubhtml?gid=1083122892&single=true", "XalB": "https://docs.google.com/spreadsheets/d/e/2PACX-1vT3Cssm5En0jT3SE8Yb3ZUouZk5U7rodXYlnZyIBpQIe8M98g4mSTDkkD2bMS52jLiXoqJGDpEIjMYQ/pubhtml?gid=432030036&single=true", "PonB": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSRrc4BgOo89C0CxxsT9cQsf-oJ54rzLeG-fLQO-mGMiUnvvrYQCBngtLGmgtoZB77m9Ww2gN2wZCvZ/pubhtml?gid=353850711&single=true", "TramB": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTC7UB-RxbRMD-ZH5Z6bBga6C78sxSq6XuftD7kXYq7UC6X2bREv6P1eElAXN5_XYJCVpIJpYW-I1Hh/pubhtml?gid=1690924609&single=true", "1rA": "https://docs.google.com/spreadsheets/d/e/2PACX-1vQiMLvfvifs05LblVuUtWkr_EeKACfX1A0TrUgwld0p9J9y_qwc-0PoUSpx0YswDUQh9L1VctQ-fNAT/pubhtml?gid=1545136919&single=true", "2nA": "https://docs.google.com/spreadsheets/d/e/2PACX-1vQbtUZuU3g0rQYaV1C0VN6WiFndI-arWqFEF1PEh58xQ5LtVCWQXe0dd_lz-TZ4yg0Vp26izcUjzDIt/pubhtml?gid=963266859&single=true", "3rA": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSLVxZOXgqEDZPe23f1t1kvdP-g6QwwSSzznM_Upm5Sa_A81ZxjCqNcpyzsfD9iZrKRpNEhIEhR0IBc/pubhtml?gid=1174611962&single=true", "1rB": "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ7odvBieoYsrIpsDIxIN_k4JVFetyqF3rm7b1Spf_WdjpRxS-JqCZqkpe5x-955aVwoum-i99jQb76/pubhtml?gid=136777762&single=true", "2nB": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTA5d3WTSlCVrDNh4f3etSwze974znOm6awsDqQRN265JQ2fsWsbYo8OA8ExQh_Iy2PBaJIpXKq4OId/pubhtml?gid=452309450&single=true", "3rB": "https://docs.google.com/spreadsheets/d/e/2PACX-1vS6NP1dXj2JWAfBFtfaFT9edzbvSp5hMUMsGxdeWt7NFO78y1md3gmsqP4z0UaDEtoOMjJWDHdupgS5/pubhtml?gid=431368639&single=true", "4tA": "https://docs.google.com/spreadsheets/d/e/2PACX-1vQcVSjKnAd74wLb8ABAY1ogXM19WwXeCn0lVn2SqCS4j6v1QlaSggS4VqmTADyChiIXIPMvWbpRKI1N/pubhtml?gid=1518437294&single=true", "5èA": "https://docs.google.com/spreadsheets/d/e/2PACX-1vThwWMtCUMQqaviGCtwEe2LXJ_UINVf0N230DWDoUHeIoqw-rioVh4-BEXA3g0kRx6-Lv3Dq59sOvcx/pubhtml?gid=1661347237&single=true", "6èA": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTouSZaZnZtFHoz8NrhaukmeS1-1azw-QfT_akAPVH1vHk82oT5a37dCqNkpdvVFT0pJUNlwFQneype/pubhtml?gid=985178094&single=true", "4tB": "https://docs.google.com/spreadsheets/d/e/2PACX-1vS1k8yNylogY-i9jTZa1JZeb0RQHaPmQIYQDuFl9iNcj64QybZCIHjGnr7jNRWkB2Ed7QLCTsEzu4uJ/pubhtml?gid=1614007695&single=true", "5èB": "https://docs.google.com/spreadsheets/d/e/2PACX-1vQkDRhGlso0fZ7IQsVqPHeuwFXFXkGojgc2F6WfFacgfO_v6wKeaOMpCzBO4lNpMioxW2zeJh9gPOjM/pubhtml?gid=598509524&single=true", "6èB": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRPL591i0wH5DmPyJ7rwPhDAypl7EX6AZj51wYy9eNIq6mPEGhCqvIjcqhKvyhnyBUMjBa90xPGOnd7/pubhtml?gid=2114946431&single=true"};
@@ -218,7 +221,7 @@ function llista(files,ambClasse){
 let nomesLliures=false;
 async function mostra(cls){document.querySelectorAll('button.cls').forEach(b=>b.classList.toggle('on',b.dataset.cls==cls));
  history.replaceState(null,'','#'+encodeURIComponent(cls));
- const det=document.getElementById('detall');det.innerHTML='<p id="estat">Carregant '+esc(cls)+'…</p>';
+ const det=document.getElementById('detall');const fin=document.getElementById('finestra');if(!fin.open)fin.showModal();det.innerHTML='<p id="estat">Carregant '+esc(cls)+'…</p>';
  try{const d=await dades(cls);
   const pinta=()=>{const fs=nomesLliures?d.files.filter(f=>!f.nom||f.nom=='-'):d.files;
    document.getElementById('llistat').innerHTML=fs.length?llista(fs,false):'<p class="buit">No hi ha cap franja lliure.</p>'};
@@ -230,9 +233,9 @@ async function mostra(cls){document.querySelectorAll('button.cls').forEach(b=>b.
    '<div class="accions"><button onclick="window.print()">🖨️ Imprimeix</button><button id="pdf">📄 Desa com a PDF</button>'+
    '<button id="copia">🔗 Copia l’enllaç d’aquesta classe</button></div>';
   pinta();
-  document.getElementById('tanca').onclick=()=>{det.innerHTML='<p id="estat">Prem una classe per veure’n els horaris.</p>';
+  document.getElementById('tanca').onclick=()=>{document.getElementById('finestra').close();det.innerHTML='<p id="estat">Prem una classe per veure’n els horaris.</p>';
     document.querySelectorAll('button.cls').forEach(b=>b.classList.remove('on'));
-    history.replaceState(null,'',location.pathname);window.scrollTo({top:0,behavior:'smooth'})};
+    history.replaceState(null,'',location.pathname)};
    document.getElementById('filtre').onclick=e=>{nomesLliures=!nomesLliures;e.currentTarget.setAttribute('aria-pressed',nomesLliures);pinta()};
   document.getElementById('pdf').onclick=async e=>{e.target.textContent='⏳ Generant PDF…';
     if(!window.jspdf){await new Promise((res,rej)=>{const sc=document.createElement('script');
@@ -254,7 +257,7 @@ async function mostra(cls){document.querySelectorAll('button.cls').forEach(b=>b.
      y+=7.4;if(y>282){doc.addPage();y=16}}
     doc.save('entrevistes-'+cls+'.pdf');e.target.textContent='📄 Desa com a PDF'};
    document.getElementById('copia').onclick=async e=>{await navigator.clipboard.writeText(location.href);e.target.textContent='✅ Enllaç copiat'};
-  det.scrollIntoView({behavior:'smooth',block:'start'});
+  det.scrollTop=0;
  }catch(e){det.innerHTML='<p id="estat">No s’ha pogut carregar '+esc(cls)+'. Torna-ho a provar.</p>'}}
 
 (async()=>{let total=0,lliures=0;const res={};
@@ -275,16 +278,20 @@ async function mostra(cls){document.querySelectorAll('button.cls').forEach(b=>b.
  requestAnimationFrame(()=>bt.querySelector('i').style.width=pctT+'%');
  const inicial=decodeURIComponent(location.hash.slice(1));if(LINKS[inicial])mostra(inicial)})();
 
+const finEl=document.getElementById('finestra');
+finEl.addEventListener('click',e=>{if(e.target===finEl)finEl.close()});
+finEl.addEventListener('close',()=>{document.querySelectorAll('button.cls').forEach(b=>b.classList.remove('on'));
+ history.replaceState(null,'',location.pathname)});
 let timer;
 document.getElementById('cerca').addEventListener('input',e=>{clearTimeout(timer);timer=setTimeout(async()=>{
  const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
  const q=norm(e.target.value.trim());
  if(q.length<2){const det=document.getElementById('detall');
   det.innerHTML='<p id="estat">Prem una classe per veure’n els horaris.</p>';return}
- const det=document.getElementById('detall');det.style.removeProperty('--c');det.innerHTML='<p id="estat">Cercant…</p>';let out=[];
+ const det=document.getElementById('detall');const fin2=document.getElementById('finestra');if(!fin2.open)fin2.showModal();det.style.removeProperty('--c');det.innerHTML='<p id="estat">Cercant…</p>';let out=[];
  for(const cls of Object.keys(LINKS)){try{const d=await dades(cls);
   for(const f of d.files)if(norm(f.nom).includes(q))out.push({...f,cls})}catch(err){}}
  det.innerHTML='<h2 style="margin:0">Resultats per a «'+esc(e.target.value.trim())+'»</h2><p class="meta">'+out.length+' coincidències</p>'+
   (out.length?llista(out,true):'<p class="buit">Cap resultat.</p>');
- det.scrollIntoView({behavior:'smooth',block:'start'})},250)});
+ det.scrollTop=0},250)});
 </script></body></html>
