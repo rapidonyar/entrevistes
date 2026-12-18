@@ -89,7 +89,9 @@ button.cls small{display:block;color:var(--muted);margin-top:4px;font-size:.85re
 .fila{display:grid;grid-template-columns:auto 1fr auto;gap:6px 16px;align-items:center;padding:12px 14px;border-radius:14px;
   border:1px solid transparent;border-bottom-color:var(--line)}
 .fila.cls3{grid-template-columns:44px auto 1fr auto}
-.fila:hover{background:var(--soft)}
+.fila:hover{filter:brightness(.98)}
+.fila.dia0{background:#eef7f0}.fila.dia1{background:#dcf0e2}.fila.dia2{background:#c4e6cf}.fila.dia3{background:#a9dcb9}.fila.dia4{background:#8ed1a3}.fila.dia5{background:#72c48c}.fila.dia6{background:#55b676}.fila.dia7{background:#3aa75f}
+@media(prefers-color-scheme:dark){.fila.dia0{background:#12241a}.fila.dia1{background:#16301f}.fila.dia2{background:#1a3d27}.fila.dia3{background:#1f4a2f}.fila.dia4{background:#245737}.fila.dia5{background:#2a643f}.fila.dia6{background:#307147}.fila.dia7{background:#367f4f}}
 .fila .quan{font-weight:700;color:var(--brand-d);white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(prefers-color-scheme:dark){.fila .quan{color:#6ee7b7}}
 .fila .nom{font-weight:500}
@@ -181,11 +183,12 @@ const dataDe=f=>(f.quan.match(/\d{2}\/\d{2}/)||[''])[0];
 const abrev=s=>esc(s).replace(/DILLUNS/i,'dl').replace(/DIMARTS/i,'dm').replace(/DIMECRES/i,'dx').replace(/DIJOUS/i,'dj').replace(/DIVENDRES/i,'dv');
 
 function llista(files,ambClasse){
+ const dies=[...new Set(files.map(dataDe))];
  return '<div class="llista">'+files.map((f,i)=>{
   const lliure=!f.nom||f.nom=='-';const canvi=i>0&&dataDe(f)!==dataDe(files[i-1]);
   const cls=f.cls||'';const c=cls?colorDe(cls):'';
   const esAvui=f.quan.includes(avuiTxt);
-  return '<div class="fila'+(ambClasse?' cls3':'')+(lliure?' lliure':'')+(esAvui?' avui':'')+(canvi?' canvi':'')+'"'+(c?' style="--c:'+c+'"':'')+'>'+
+  return '<div class="fila dia'+Math.min(7,dies.indexOf(dataDe(f)))+(ambClasse?' cls3':'')+(lliure?' lliure':'')+(esAvui?' avui':'')+(canvi?' canvi':'')+'"'+(c?' style="--c:'+c+'"':'')+'>'+
    (ambClasse?'<span class="cl">'+esc(cls)+'</span>':'')+
    '<span class="quan">'+abrev(f.quan)+(esAvui?'<span class="avui-tag">AVUI</span>':'')+'</span>'+
    '<span class="nom">'+(lliure?'lliure':esc(f.nom))+'</span>'+
@@ -199,7 +202,7 @@ async function mostra(cls){document.querySelectorAll('button.cls').forEach(b=>b.
   const pinta=()=>{const fs=nomesLliures?d.files.filter(f=>!f.nom||f.nom=='-'):d.files;
    document.getElementById('llistat').innerHTML=fs.length?llista(fs,false):'<p class="buit">No hi ha cap franja lliure.</p>'};
   det.style.setProperty('--c',colorDe(cls));
-  det.innerHTML='<div class="det-head"><h2><span class="badge">'+esc(cls)+'</span><span>'+esc(d.titol)+'</span></h2>'+
+  det.innerHTML='<div class="det-head"><h2><span class="badge">'+esc(cls)+'</span><span>'+esc(d.titol.replace(/^[^.]*\.\s*/,''))+'</span></h2>'+
    '<button class="filtre" id="filtre" aria-pressed="'+nomesLliures+'">Només franges lliures</button></div>'+
    '<p class="meta">'+d.files.length+' franges · '+d.lliures+' lliures</p><div id="llistat"></div>'+
    '<div class="accions"><button onclick="window.print()">🖨️ Imprimeix</button>'+
