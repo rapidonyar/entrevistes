@@ -251,7 +251,9 @@ async function mostra(cls){document.querySelectorAll('button.cls').forEach(b=>b.
  }catch(e){det.innerHTML='<p id="estat">No s’ha pogut carregar '+esc(cls)+'. Torna-ho a provar.</p>'}}
 
 (async()=>{let total=0,lliures=0;const res={};
- await Promise.all(Object.keys(LINKS).map(async cls=>{try{res[cls]=await dades(cls)}catch(e){}}));
+ await Promise.all(Object.keys(LINKS).map(async cls=>{try{res[cls]=await dades(cls)}catch(e){
+  const b=document.querySelector('button[data-cls="'+cls+'"]');
+  if(b){b.classList.remove('carrega');b.querySelector('small').textContent='no s’ha pogut carregar, prem per tornar-ho a provar'}}}));
  for(const [cls,d] of Object.entries(res)){total+=d.n;lliures+=d.lliures;
   const b=document.querySelector('button[data-cls="'+cls+'"]');
   if(b){b.classList.remove('carrega');const pct=Math.round(d.n/(d.n+d.lliures||1)*100);
@@ -268,12 +270,13 @@ async function mostra(cls){document.querySelectorAll('button.cls').forEach(b=>b.
 
 let timer;
 document.getElementById('cerca').addEventListener('input',e=>{clearTimeout(timer);timer=setTimeout(async()=>{
- const q=e.target.value.trim().toLowerCase();
+ const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+ const q=norm(e.target.value.trim());
  if(q.length<2){const det=document.getElementById('detall');
   det.innerHTML='<p id="estat">Prem una classe per veure’n els horaris.</p>';return}
  const det=document.getElementById('detall');det.style.removeProperty('--c');det.innerHTML='<p id="estat">Cercant…</p>';let out=[];
  for(const cls of Object.keys(LINKS)){try{const d=await dades(cls);
-  for(const f of d.files)if(f.nom.toLowerCase().includes(q))out.push({...f,cls})}catch(err){}}
+  for(const f of d.files)if(norm(f.nom).includes(q))out.push({...f,cls})}catch(err){}}
  det.innerHTML='<h2 style="margin:0">Resultats per a «'+esc(e.target.value.trim())+'»</h2><p class="meta">'+out.length+' coincidències</p>'+
   (out.length?llista(out,true):'<p class="buit">Cap resultat.</p>');
  det.scrollIntoView({behavior:'smooth',block:'start'})},250)});
