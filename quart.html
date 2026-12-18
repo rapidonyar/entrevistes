@@ -136,7 +136,7 @@ function enllacCal(cls,f){
  const titol='Entrevista '+cls+' – '+f.nom;
  const detalls='Entrevista amb la tutoria de '+cls+' a El Bosc de la Pabordia.'+(f.tipus?' Modalitat: '+(f.tipus=='On'?'en línia':'presencial')+'.':'');
  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(titol)+
-  '&dates='+ini+'/'+fi+'&details='+encodeURIComponent(detalls)+'&location='+encodeURIComponent('El Bosc de la Pabordia');
+  '&dates='+ini+'/'+fi+'&details='+encodeURIComponent(detalls)+'&location='+encodeURIComponent('El Bosc de la Pabordia, Carrer Riera de Mus, 25, 17003 Girona');
 }
 async function mostra(cls){
  const fin=document.getElementById('finestra'),det=document.getElementById('detall');
