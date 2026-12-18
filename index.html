@@ -234,7 +234,7 @@ async function mostra(cls){document.querySelectorAll('button.cls').forEach(b=>b.
    '<button class="tanca" id="tanca" title="Torna a la pàgina inicial" aria-label="Torna a la pàgina inicial">✕</button></span></div>'+
    '<p class="meta">'+d.files.length+' franges · '+d.lliures+' lliures</p><div id="llistat"></div>'+
    '<div class="accions"><button onclick="window.print()">🖨️ Imprimeix</button><button id="pdf">📄 Desa com a PDF</button>'+
-   '<button id="copia">🔗 Copia l’enllaç d’aquesta classe</button></div>';
+   '</div>';
   pinta();
   document.getElementById('tanca').onclick=()=>{document.getElementById('finestra').close();det.innerHTML='<p id="estat">Prem una classe per veure’n els horaris.</p>';
     document.querySelectorAll('button.cls').forEach(b=>b.classList.remove('on'));
@@ -259,7 +259,6 @@ async function mostra(cls){document.querySelectorAll('button.cls').forEach(b=>b.
       doc.text(f.tipus,60+doc.getTextWidth(nom)+4,y)}
      y+=7.4;if(y>282){doc.addPage();y=16}}
     doc.save('entrevistes-'+cls+'.pdf');e.target.textContent='📄 Desa com a PDF'};
-   document.getElementById('copia').onclick=async e=>{await navigator.clipboard.writeText(location.href);e.target.textContent='✅ Enllaç copiat'};
   det.scrollTop=0;
  }catch(e){det.innerHTML='<p id="estat">No s’ha pogut carregar '+esc(cls)+'. Torna-ho a provar.</p>'}}
 
