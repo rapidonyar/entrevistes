@@ -121,7 +121,13 @@ footer{color:var(--muted);font-size:.85rem;margin:26px 4px 0;text-align:center}
   .fila.cls3 .cl{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media print{header,.cercabar,.accions,#grups,.filtre,.det-head,.meta,footer{display:none!important}body{background:#fff}.card{box-shadow:none;border:0;margin:0;padding:0}.fila{break-inside:avoid}}
+@page{margin:12mm}
+.print-titol{display:none}
+@media print{header,.cercabar,.accions,#grups,.filtre,.det-head,.meta,footer{display:none!important}
+body{background:#fff;font-size:11px}main{padding:0}.card{box-shadow:none;border:0;margin:0;padding:0}
+.print-titol{display:block;font-size:16px;font-weight:800;letter-spacing:.04em;margin:0 0 8px}
+.fila{padding:4px 8px;border-radius:6px;break-inside:avoid}.fila .quan,.fila .nom{font-size:11px}
+.tipus{font-size:9px;padding:1px 7px}}
 </style></head><body><main>
 
 <header>
@@ -202,7 +208,7 @@ async function mostra(cls){document.querySelectorAll('button.cls').forEach(b=>b.
   const pinta=()=>{const fs=nomesLliures?d.files.filter(f=>!f.nom||f.nom=='-'):d.files;
    document.getElementById('llistat').innerHTML=fs.length?llista(fs,false):'<p class="buit">No hi ha cap franja lliure.</p>'};
   det.style.setProperty('--c',colorDe(cls));
-  det.innerHTML='<div class="det-head"><h2><span class="badge">'+esc(cls)+'</span><span>'+esc(d.titol.replace(/^[^.]*\.\s*/,''))+'</span></h2>'+
+  det.innerHTML='<h2 class="print-titol">ENTREVISTES '+esc(cls)+'</h2><div class="det-head"><h2><span class="badge">'+esc(cls)+'</span><span>'+esc(d.titol.replace(/^[^.]*\.\s*/,''))+'</span></h2>'+
    '<button class="filtre" id="filtre" aria-pressed="'+nomesLliures+'">Només franges lliures</button></div>'+
    '<p class="meta">'+d.files.length+' franges · '+d.lliures+' lliures</p><div id="llistat"></div>'+
    '<div class="accions"><button onclick="window.print()">🖨️ Imprimeix</button>'+
