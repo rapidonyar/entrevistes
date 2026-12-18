@@ -106,7 +106,7 @@ h1{margin:.5rem 0 .2rem;font-size:clamp(2rem,5.5vw,3.4rem);font-weight:800;lette
  </section>
 </div>
 
-<p class="nota">A la llista de respostes, al costat de cada nom surt el símbol 📅 per si vols afegir l’entrevista al calendari de Google.</p>
+<p class="nota">A la llista de respostes, al costat de cada nom surten els símbols 📅 per afegir l’entrevista a Google Calendar i 🍎 per a l’iPhone o altres calendaris.</p>
 <p class="nota">Omple el formulari i podràs consultar-lo <b>poc després</b> (tingues paciència) a les respostes.<br><br>
 Si vols reportar una incidència amb l’aplicació pots fer-ho al correu:
 <a href="mailto:entrevistes@escolaelboscdelapabordia.cat">entrevistes@escolaelboscdelapabordia.cat</a></p>
@@ -124,6 +124,25 @@ function parseCSV(txt){const files=[];let fila=[],camp='',q=false;
   else if(c=='\n'||c=='\r'){if(c=='\r'&&txt[i+1]=='\n')i++;fila.push(camp);camp='';files.push(fila);fila=[]}
   else camp+=c}
  if(camp||fila.length){fila.push(camp);files.push(fila)}return files}
+function enllacIcs(cls,f){
+ const m=f.quan.match(/(\d{1,2})\/(\d{1,2})[^0-9]*(\d{1,2})\.(\d{2})\s*-\s*(\d{1,2})\.(\d{2})/);
+ if(!m||!cls)return '';
+ const ara=new Date();let any=ara.getFullYear();
+ const dia=+m[1],mes=+m[2];
+ if(new Date(any,mes-1,dia)<new Date(ara.getFullYear(),ara.getMonth(),ara.getDate()))any++;
+ const p2=n=>String(n).padStart(2,'0');
+ const ini=any+p2(mes)+p2(dia)+'T'+p2(+m[3])+m[4]+'00';
+ const fi=any+p2(mes)+p2(dia)+'T'+p2(+m[5])+m[6]+'00';
+ const escIcs=t=>t.replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,');
+ const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Entrevistes Bosc//CA','BEGIN:VEVENT',
+  'UID:'+ini+'-'+cls.replace(/[^A-Za-z0-9]/g,'')+'@entrevistes-bosc',
+  'DTSTAMP:'+ini,'DTSTART:'+ini,'DTEND:'+fi,
+  'SUMMARY:'+escIcs('Entrevista '+cls+' – '+f.nom),
+  'DESCRIPTION:'+escIcs('Entrevista amb la tutoria de '+cls+' a El Bosc de la Pabordia.'+(f.tipus?' Modalitat: '+(f.tipus=='On'?'en línia':'presencial')+'.':'')),
+  'LOCATION:'+escIcs('El Bosc de la Pabordia, Carrer Riera de Mus, 25, 17003 Girona'),
+  'END:VEVENT','END:VCALENDAR'].join('\r\n');
+ return 'data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);
+}
 function enllacCal(cls,f){
  const m=f.quan.match(/(\d{1,2})\/(\d{1,2})[^0-9]*(\d{1,2})\.(\d{2})\s*-\s*(\d{1,2})\.(\d{2})/);
  if(!m)return '';
@@ -160,7 +179,8 @@ async function mostra(cls){
    blocs[blocs.length-1].html.push('<div class="fila dia'+Math.min(7,dies.indexOf(d))+'"><span class="quan">'+esc(abrev(f.quan))+'</span>'+
    '<span'+(lliure?' class="lliure"':'')+'>'+(lliure?'lliure':esc(f.nom))+'</span>'+
    '<span>'+(f.tipus&&!lliure?'<span class="tipus'+(f.tipus=='On'?' on':'')+'">'+esc(f.tipus)+'</span>':'')+
-   (!lliure&&enllacCal(cls,f)?'<a class="cal" target="_blank" rel="noopener" title="Guarda l’entrevista al calendari" aria-label="Guarda l’entrevista al calendari" href="'+enllacCal(cls,f)+'">📅</a>':'')+
+   (!lliure&&enllacCal(cls,f)?'<a class="cal" target="_blank" rel="noopener" title="Guarda l’entrevista a Google Calendar" aria-label="Guarda l’entrevista a Google Calendar" href="'+enllacCal(cls,f)+'">📅</a>'+
+   '<a class="cal" download="entrevista.ics" title="Guarda l’entrevista a l’iPhone o un altre calendari (.ics)" aria-label="Guarda l’entrevista a l’iPhone o un altre calendari" href="'+enllacIcs(cls,f)+'">🍎</a>':'')+
    '</span></div>')});
   det.innerHTML='<div class="det-head"><h2><span class="badge" style="background:'+COLOR[cls]+';color:#fff">'+esc(cls)+'</span><span>'+esc(titol.replace(/^[^.]*\.\s*/,''))+'</span></h2>'+
    '<button class="tanca" id="tanca" aria-label="Tanca">✕</button></div>'+

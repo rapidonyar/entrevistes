@@ -206,6 +206,25 @@ const avui=new Date();const avuiTxt=String(avui.getDate()).padStart(2,'0')+'/'+S
 const dataDe=f=>(f.quan.match(/\d{2}\/\d{2}/)||[''])[0];
 const abrev=s=>esc(s).replace(/DILLUNS/i,'dl').replace(/DIMARTS/i,'dm').replace(/DIMECRES/i,'dx').replace(/DIJOUS/i,'dj').replace(/DIVENDRES/i,'dv');
 
+function enllacIcs(cls,f){
+ const m=f.quan.match(/(\d{1,2})\/(\d{1,2})[^0-9]*(\d{1,2})\.(\d{2})\s*-\s*(\d{1,2})\.(\d{2})/);
+ if(!m||!cls)return '';
+ const ara=new Date();let any=ara.getFullYear();
+ const dia=+m[1],mes=+m[2];
+ if(new Date(any,mes-1,dia)<new Date(ara.getFullYear(),ara.getMonth(),ara.getDate()))any++;
+ const p2=n=>String(n).padStart(2,'0');
+ const ini=any+p2(mes)+p2(dia)+'T'+p2(+m[3])+m[4]+'00';
+ const fi=any+p2(mes)+p2(dia)+'T'+p2(+m[5])+m[6]+'00';
+ const escIcs=t=>t.replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,');
+ const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Entrevistes Bosc//CA','BEGIN:VEVENT',
+  'UID:'+ini+'-'+cls.replace(/[^A-Za-z0-9]/g,'')+'@entrevistes-bosc',
+  'DTSTAMP:'+ini,'DTSTART:'+ini,'DTEND:'+fi,
+  'SUMMARY:'+escIcs('Entrevista '+cls+' – '+f.nom),
+  'DESCRIPTION:'+escIcs('Entrevista amb la tutoria de '+cls+' a El Bosc de la Pabordia.'+(f.tipus?' Modalitat: '+(f.tipus=='On'?'en línia':'presencial')+'.':'')),
+  'LOCATION:'+escIcs('El Bosc de la Pabordia, Carrer Riera de Mus, 25, 17003 Girona'),
+  'END:VEVENT','END:VCALENDAR'].join('\r\n');
+ return 'data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);
+}
 function enllacCal(cls,f){
  const m=f.quan.match(/(\d{1,2})\/(\d{1,2})[^0-9]*(\d{1,2})\.(\d{2})\s*-\s*(\d{1,2})\.(\d{2})/);
  if(!m||!cls)return '';
@@ -231,7 +250,8 @@ function llista(files,ambClasse){
    '<span class="quan">'+abrev(f.quan)+(esAvui?'<span class="avui-tag">AVUI</span>':'')+'</span>'+
    '<span class="nom">'+(lliure?'lliure':esc(f.nom))+'</span>'+
    '<span>'+(f.tipus&&!lliure?'<span class="tipus'+(f.tipus=='On'?' on':'')+'">'+esc(f.tipus)+'</span>':'')+
-   (!lliure&&enllacCal(cls,f)?'<a class="cal" target="_blank" rel="noopener" title="Guarda l’entrevista al calendari" aria-label="Guarda l’entrevista al calendari" href="'+enllacCal(cls,f)+'">📅</a>':'')+
+   (!lliure&&enllacCal(cls,f)?'<a class="cal" target="_blank" rel="noopener" title="Guarda l’entrevista a Google Calendar" aria-label="Guarda l’entrevista a Google Calendar" href="'+enllacCal(cls,f)+'">📅</a>'+
+   '<a class="cal" download="entrevista.ics" title="Guarda l’entrevista a l’iPhone o un altre calendari (.ics)" aria-label="Guarda l’entrevista a l’iPhone o un altre calendari" href="'+enllacIcs(cls,f)+'">🍎</a>':'')+
    '</span></div>'};
  if(ambClasse)return '<div class="llista">'+files.map(fila).join('')+'</div>';
  const blocs=[];files.forEach((f,i)=>{const d=dataDe(f);
