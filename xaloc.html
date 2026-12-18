@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#064e3b"><title>Xaloc · Entrevistes Bosc</title>
+<link rel="icon" href="logo.svg?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f8f5;--surface:#fff;--ink:#14231c;--muted:#61766b;--line:#e3ece6;--soft:#eef5f0;--brand:#047857;--c:#7dd3fc;
+font:16px/1.5 "Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink)}
+@media(prefers-color-scheme:dark){:root{--bg:#0c1511;--surface:#13201a;--ink:#e8f2ec;--muted:#93a99d;--line:#22342b;--soft:#182a21}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg)}main{max-width:1080px;margin:auto;padding:0 clamp(14px,3vw,28px) 40px}
+header{position:relative;overflow:hidden;margin:clamp(10px,2vw,22px) 0 0;border-radius:28px;color:#fff;padding:clamp(24px,4vw,44px);
+background:radial-gradient(600px 300px at 90% -10%,rgba(94,234,212,.45),transparent 60%),radial-gradient(500px 300px at 0% 110%,rgba(250,204,21,.22),transparent 60%),linear-gradient(135deg,#052e22,#047857 60%,#0d9488);
+box-shadow:0 20px 50px rgba(6,78,59,.28)}
+.hero{position:relative;z-index:1;display:flex;gap:clamp(16px,3vw,28px);align-items:center;flex-wrap:wrap}
+.hero img{width:clamp(96px,16vw,140px);border-radius:22px;background:rgba(255,255,255,.12);padding:6px;border:1px solid rgba(255,255,255,.3)}
+h1{margin:.5rem 0 .2rem;font-size:clamp(2rem,5.5vw,3.4rem);font-weight:800;letter-spacing:-.035em;line-height:1.05}
+.sub{margin:0;opacity:.9}
+h2{margin:30px 0 12px;font-size:.85rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+.parell{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:20px;padding:18px;box-shadow:0 8px 24px rgba(6,78,59,.07)}
+.nom{font-size:1.5rem;font-weight:800}
+a.btn,button.btn{display:inline-block;margin-top:12px;font:inherit;font-weight:700;color:var(--brand);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:9px 16px;background:var(--soft);cursor:pointer}
+.nota{margin-top:26px;color:var(--muted);max-width:60ch}.nota a{color:var(--brand);font-weight:700}
+#finestra{color:var(--ink);border:0;padding:0;background:transparent;width:min(920px,94vw);max-height:94dvh;margin:3dvh auto}
+#finestra::backdrop{background:rgba(4,32,24,.55);backdrop-filter:blur(3px)}
+#finestra .card{margin:0;max-height:94dvh;overflow:auto;border-radius:26px;padding:clamp(18px,3vw,32px)}
+.det-head{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.det-head h2{margin:0;font-size:clamp(1.25rem,3vw,1.7rem);text-transform:none;letter-spacing:0;color:var(--ink);display:flex;align-items:center;gap:12px}
+.badge{display:inline-grid;place-items:center;min-width:48px;height:48px;padding:0 12px;border-radius:14px;color:#14231c;background:var(--c);font-weight:800}
+.tanca{font:inherit;font-weight:700;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+.meta{color:var(--muted);margin:.3rem 0 14px}
+.bloc-dia{border:1.5px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:14px}
+.fila{display:grid;grid-template-columns:auto 1fr auto;gap:6px 16px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
+.fila.dia0{background:#eef7f0}.fila.dia1{background:#dcf0e2}.fila.dia2{background:#c4e6cf}.fila.dia3{background:#a9dcb9}.fila.dia4{background:#8ed1a3}.fila.dia5{background:#72c48c}.fila.dia6{background:#55b676}.fila.dia7{background:#3aa75f}
+@media(prefers-color-scheme:dark){.fila.dia0{background:#12241a}.fila.dia1{background:#16301f}.fila.dia2{background:#1a3d27}.fila.dia3{background:#1f4a2f}.fila.dia4{background:#245737}.fila.dia5{background:#2a643f}.fila.dia6{background:#307147}.fila.dia7{background:#367f4f}}
+.quan{font-weight:700;color:#064e3b;white-space:nowrap}
+@media(prefers-color-scheme:dark){.quan{color:#6ee7b7}}
+.lliure{opacity:.6;font-style:italic;color:var(--muted)}
+.tipus{background:var(--soft);border-radius:999px;padding:3px 11px;font-size:.78rem;font-weight:700;color:var(--brand)}
+.tipus.on{background:var(--brand);color:#fff}
+@media(max-width:600px){.parell{grid-template-columns:1fr}.fila{grid-template-columns:1fr auto}.quan{grid-column:1/-1}}
+</style></head><body><main>
+<header><div class="hero">
+<img src="logo.svg?v=3" alt="Logo entrevistes: tres persones assegudes en una taula">
+<div><h1>Xaloc</h1><p class="sub">El Bosc de la Pabordia · Entrevistes</p></div>
+</div></header>
+<h2>Formulari</h2>
+<div class="parell">
+<div class="card"><div class="nom">XalA</div><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSel42DdON7tHt4gVgiIWmkO97ufXNtc6_91y7hie2dj4t-7-Q/viewform?usp=sf_link">📝 Formulari XalA</a></div>
+<div class="card"><div class="nom">XalB</div><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdxQE_EnvGSwu9rYRmahXYIDnMPJK0c3G_a_Z85IxDT9TxEsg/viewform?usp=sf_link">📝 Formulari XalB</a></div>
+</div>
+<h2>Respostes</h2>
+<div class="parell">
+<div class="card"><div class="nom">XalA</div><button class="btn" data-resp="XalA">📋 Respostes XalA</button></div>
+<div class="card"><div class="nom">XalB</div><button class="btn" data-resp="XalB">📋 Respostes XalB</button></div>
+</div>
+<p class="nota">Omple el formulari i podràs consultar-lo poc després a les respostes.<br><br>
+Si vols reportar una incidència amb l’aplicació pots fer-ho al correu:
+<a href="mailto:entrevistes@escolaelboscdelapabordia.cat">entrevistes@escolaelboscdelapabordia.cat</a></p>
+<dialog id="finestra"><div class="card" id="detall"></div></dialog>
+</main><script>
+const RESP={XalA:'https://docs.google.com/spreadsheets/d/e/2PACX-1vQ38PX3P-ieGJrcTc7StZdg8H5VmEeQKOAvI0GFUF7PhzHe6Pf9O84UFjXVUqgHWeaGWE6QL5T7fePF/pubhtml?gid=668060144&single=true',XalB:'https://docs.google.com/spreadsheets/d/e/2PACX-1vT3Cssm5En0jT3SE8Yb3ZUouZk5U7rodXYlnZyIBpQIe8M98g4mSTDkkD2bMS52jLiXoqJGDpEIjMYQ/pubhtml?gid=432030036&single=true'};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const abrev=q=>q.replace(/DILLUNS/i,'dl').replace(/DIMARTS/i,'dm').replace(/DIMECRES/i,'dx').replace(/DIJOUS/i,'dj').replace(/DIVENDRES/i,'dv');
+function parseCSV(txt){const files=[];let fila=[],camp='',q=false;
+ for(let i=0;i<txt.length;i++){const c=txt[i];
+  if(q){if(c=='"'){if(txt[i+1]=='"'){camp+='"';i++}else q=false}else camp+=c}
+  else if(c=='"')q=true;else if(c==','){fila.push(camp);camp=''}
+  else if(c=='\n'||c=='\r'){if(c=='\r'&&txt[i+1]=='\n')i++;fila.push(camp);camp='';files.push(fila);fila=[]}
+  else camp+=c}
+ if(camp||fila.length){fila.push(camp);files.push(fila)}return files}
+async function mostra(cls){
+ const fin=document.getElementById('finestra'),det=document.getElementById('detall');
+ if(!fin.open)fin.showModal();
+ det.innerHTML='<p>Carregant '+esc(cls)+'…</p>';
+ try{
+  const url=RESP[cls].replace('/pubhtml?','/pub?')+'&output=csv';
+  let txt=null;
+  for(let i=0;i<4&&txt===null;i++){try{const r=await fetch(url);if(r.ok)txt=await r.text()}catch(e){}
+   if(txt===null)await new Promise(res=>setTimeout(res,600*(i+1)))}
+  if(txt===null)throw 0;
+  const files=parseCSV(txt);
+  const titol=(files.find(f=>f.some(c=>c.trim()))||[]).find(c=>c.trim())||cls;
+  const franges=files.slice(1).filter(f=>f[1]&&f[1].trim()).map(f=>({quan:f[1].trim(),nom:(f[2]||'').trim(),tipus:(f[3]||'').trim()}));
+  const demanades=franges.filter(f=>f.nom&&f.nom!='-').length;
+  const dies=[...new Set(franges.map(f=>f.quan.split(',')[0]))];
+  const blocs=[];franges.forEach(f=>{const d=f.quan.split(',')[0];
+   if(!blocs.length||blocs[blocs.length-1].d!==d)blocs.push({d,html:[]});
+   const lliure=!f.nom||f.nom=='-';
+   blocs[blocs.length-1].html.push('<div class="fila dia'+Math.min(7,dies.indexOf(d))+'"><span class="quan">'+esc(abrev(f.quan))+'</span>'+
+   '<span'+(lliure?' class="lliure"':'')+'>'+(lliure?'lliure':esc(f.nom))+'</span>'+
+   '<span>'+(f.tipus&&!lliure?'<span class="tipus'+(f.tipus=='On'?' on':'')+'">'+esc(f.tipus)+'</span>':'')+'</span></div>')});
+  det.innerHTML='<div class="det-head"><h2><span class="badge">'+esc(cls)+'</span><span>'+esc(titol.replace(/^[^.]*\.\s*/,''))+'</span></h2>'+
+   '<button class="tanca" id="tanca" aria-label="Tanca">✕</button></div>'+
+   '<p class="meta">'+franges.length+' franges · '+(franges.length-demanades)+' lliures</p>'+
+   blocs.map(b=>'<div class="bloc-dia">'+b.html.join('')+'</div>').join('');
+  document.getElementById('tanca').onclick=()=>fin.close();
+  det.scrollTop=0;
+ }catch(e){det.innerHTML='<p>No s’ha pogut carregar '+esc(cls)+'. Torna-ho a provar.</p>'}
+}
+document.querySelectorAll('[data-resp]').forEach(b=>b.onclick=()=>mostra(b.dataset.resp));
+const finEl=document.getElementById('finestra');
+finEl.addEventListener('click',e=>{if(e.target===finEl)finEl.close()});
+</script></body></html>
