@@ -22,7 +22,7 @@ main{max-width:1080px;margin:auto;padding:0 clamp(14px,3vw,28px) 40px}
 
 /* HERO */
 header{position:relative;overflow:hidden;margin:clamp(10px,2vw,22px) 0 0;border-radius:28px;color:#fff;
-  padding:clamp(24px,4vw,44px);
+  padding:clamp(16px,3vw,28px);
   background:
    radial-gradient(600px 300px at 90% -10%,rgba(94,234,212,.45),transparent 60%),
    radial-gradient(500px 300px at 0% 110%,rgba(250,204,21,.22),transparent 60%),
@@ -30,18 +30,18 @@ header{position:relative;overflow:hidden;margin:clamp(10px,2vw,22px) 0 0;border-
   box-shadow:0 20px 50px rgba(6,78,59,.28)}
 header::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;
   background-image:radial-gradient(#fff 1.2px,transparent 1.2px);background-size:22px 22px}
-.hero{position:relative;z-index:1;display:flex;gap:clamp(16px,3vw,28px);align-items:center;flex-wrap:wrap}
-.hero img{width:clamp(96px,16vw,140px);border-radius:22px;background:rgba(255,255,255,.12);padding:6px;
+.hero{position:relative;z-index:1;display:flex;gap:16px;align-items:center;flex-wrap:nowrap}
+.hero img{width:clamp(64px,14vw,88px);border-radius:16px;flex:none;background:rgba(255,255,255,.12);padding:6px;
   border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(6px)}
 .eyebrow{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
   background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:4px 12px;border-radius:999px}
-h1{margin:.5rem 0 .2rem;font-size:clamp(2rem,5.5vw,3.4rem);font-weight:800;letter-spacing:-.035em;line-height:1.05}
+h1{margin:0 0 .15rem;font-size:clamp(1.7rem,6vw,2.6rem);font-weight:800;letter-spacing:-.035em;line-height:1.05}
 .sub{margin:0;opacity:.9;max-width:46ch}
 .stats{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
 .stat{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:12px 16px;backdrop-filter:blur(8px)}
 .stat b{display:block;font-size:clamp(1.4rem,3.4vw,2rem);font-weight:800;line-height:1.1;letter-spacing:-.02em}
 .stat span{font-size:.78rem;opacity:.9}
-.xifres{position:relative;z-index:1;display:flex;justify-content:space-between;gap:12px;margin-top:26px;color:#e8f5ee;font-size:.95rem}.xifres b{font-size:1.35rem;font-weight:800;color:#fff}
+.xifres{position:relative;z-index:1;display:flex;justify-content:space-between;gap:12px;margin-top:16px;color:#e8f5ee;font-size:.95rem}.xifres b{font-size:1.35rem;font-weight:800;color:#fff}
 .barra-total{position:relative;z-index:1;height:8px;border-radius:4px;background:rgba(255,255,255,.35);margin-top:8px;overflow:hidden}
 .barra-total i{display:block;height:100%;background:#fff;width:0;border-radius:4px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
 
@@ -156,7 +156,7 @@ body{background:#fff;font-size:11px}main{padding:0}.card{box-shadow:none;border:
    <p class="sub">El Bosc de la Pabordia · Horaris per classe</p>
   </div>
  </div>
- <div class="xifres"><span><b id="st-total">…</b> entrevistes demanades</span><span><b id="st-lliures">…</b> franges lliures</span></div>
+ <div class="xifres"><b id="st-total">…</b><b id="st-lliures">…</b></div>
  <div class="barra-total" id="barra-total"><i></i></div>
 </header>
 
