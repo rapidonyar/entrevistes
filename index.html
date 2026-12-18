@@ -41,7 +41,8 @@ h1{margin:.5rem 0 .2rem;font-size:clamp(2rem,5.5vw,3.4rem);font-weight:800;lette
 .stat{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:12px 16px;backdrop-filter:blur(8px)}
 .stat b{display:block;font-size:clamp(1.4rem,3.4vw,2rem);font-weight:800;line-height:1.1;letter-spacing:-.02em}
 .stat span{font-size:.78rem;opacity:.9}
-.barra-total{position:relative;z-index:1;height:8px;border-radius:4px;background:rgba(255,255,255,.35);margin-top:14px;overflow:hidden}
+.xifres{position:relative;z-index:1;display:flex;justify-content:space-between;gap:12px;margin-top:26px;color:#e8f5ee;font-size:.95rem}.xifres b{font-size:1.35rem;font-weight:800;color:#fff}
+.barra-total{position:relative;z-index:1;height:8px;border-radius:4px;background:rgba(255,255,255,.35);margin-top:8px;overflow:hidden}
 .barra-total i{display:block;height:100%;background:#fff;width:0;border-radius:4px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
 
 /* SEARCH */
@@ -155,11 +156,7 @@ body{background:#fff;font-size:11px}main{padding:0}.card{box-shadow:none;border:
    <p class="sub">El Bosc de la Pabordia · Horaris per classe</p>
   </div>
  </div>
- <div class="stats">
-  <div class="stat"><b id="st-total">…</b><span>entrevistes demanades</span></div>
-  <div class="stat"><b>18</b><span>classes</span></div>
-  <div class="stat"><b id="st-lliures">…</b><span>franges lliures</span></div>
- </div>
+ <div class="xifres"><span><b id="st-total">…</b> entrevistes demanades</span><span><b id="st-lliures">…</b> franges lliures</span></div>
  <div class="barra-total" id="barra-total"><i></i></div>
 </header>
 
