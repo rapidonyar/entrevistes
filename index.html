@@ -87,6 +87,9 @@ button.cls small{display:block;color:var(--muted);margin-top:4px;font-size:.85re
 .meta{color:var(--muted);margin:.3rem 0 14px}
 .filtre{font:inherit;font-weight:600;font-size:.85rem;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
 .filtre[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.det-accions{display:flex;gap:8px;align-items:center}
+.tanca{font:inherit;font-weight:700;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+.tanca:hover{background:var(--line)}
 
 .llista{display:flex;flex-direction:column}
 .fila{display:grid;grid-template-columns:auto 1fr auto;gap:6px 16px;align-items:center;padding:12px 14px;border-radius:14px;
@@ -214,12 +217,16 @@ async function mostra(cls){document.querySelectorAll('button.cls').forEach(b=>b.
    document.getElementById('llistat').innerHTML=fs.length?llista(fs,false):'<p class="buit">No hi ha cap franja lliure.</p>'};
   det.style.setProperty('--c',colorDe(cls));
   det.innerHTML='<h2 class="print-titol">ENTREVISTES '+esc(cls)+'</h2><div class="det-head"><h2><span class="badge">'+esc(cls)+'</span><span>'+esc(d.titol.replace(/^[^.]*\.\s*/,''))+'</span></h2>'+
-   '<button class="filtre" id="filtre" aria-pressed="'+nomesLliures+'">Només franges lliures</button></div>'+
+   '<span class="det-accions"><button class="filtre" id="filtre" aria-pressed="'+nomesLliures+'">Només franges lliures</button>'+
+   '<button class="tanca" id="tanca" title="Torna a la pàgina inicial" aria-label="Torna a la pàgina inicial">✕</button></span></div>'+
    '<p class="meta">'+d.files.length+' franges · '+d.lliures+' lliures</p><div id="llistat"></div>'+
    '<div class="accions"><button onclick="window.print()">🖨️ Imprimeix</button><button id="pdf">📄 Desa com a PDF</button>'+
    '<button id="copia">🔗 Copia l’enllaç d’aquesta classe</button></div>';
   pinta();
-  document.getElementById('filtre').onclick=e=>{nomesLliures=!nomesLliures;e.currentTarget.setAttribute('aria-pressed',nomesLliures);pinta()};
+  document.getElementById('tanca').onclick=()=>{det.innerHTML='<p id="estat">Prem una classe per veure’n els horaris.</p>';
+    document.querySelectorAll('button.cls').forEach(b=>b.classList.remove('on'));
+    history.replaceState(null,'',location.pathname);window.scrollTo({top:0,behavior:'smooth'})};
+   document.getElementById('filtre').onclick=e=>{nomesLliures=!nomesLliures;e.currentTarget.setAttribute('aria-pressed',nomesLliures);pinta()};
   document.getElementById('pdf').onclick=async e=>{e.target.textContent='⏳ Generant PDF…';
     if(!window.jspdf){await new Promise((res,rej)=>{const sc=document.createElement('script');
      sc.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)})}
@@ -248,7 +255,7 @@ async function mostra(cls){document.querySelectorAll('button.cls').forEach(b=>b.
  for(const [cls,d] of Object.entries(res)){total+=d.n;lliures+=d.lliures;
   const b=document.querySelector('button[data-cls="'+cls+'"]');
   if(b){b.classList.remove('carrega');const pct=Math.round(d.n/(d.n+d.lliures||1)*100);
-   b.querySelector('small').textContent=d.n+' entrevistes · '+d.lliures+' lliures';
+   b.querySelector('small').innerHTML=d.n+' entrevistes<br>'+d.lliures+' lliures';
    
    b.querySelector('.barra').title=pct+'%';
    requestAnimationFrame(()=>b.querySelector('.barra i').style.width=pct+'%')}}
