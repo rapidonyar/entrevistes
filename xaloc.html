@@ -4,62 +4,114 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f8f5;--surface:#fff;--ink:#14231c;--muted:#61766b;--line:#e3ece6;--soft:#eef5f0;--brand:#047857;--c:#7dd3fc;
+:root{--bg:#f4f8f5;--surface:#fff;--ink:#14231c;--muted:#61766b;--line:#e3ece6;--soft:#eef5f0;--brand:#047857;--brand-d:#064e3b;--c:#0ea5e9;
+--shadow:0 1px 2px rgba(6,78,59,.06),0 10px 28px rgba(6,78,59,.08);--shadow-h:0 2px 4px rgba(6,78,59,.08),0 18px 40px rgba(6,78,59,.15);
 font:16px/1.5 "Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink)}
-@media(prefers-color-scheme:dark){:root{--bg:#0c1511;--surface:#13201a;--ink:#e8f2ec;--muted:#93a99d;--line:#22342b;--soft:#182a21}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg)}main{max-width:1080px;margin:auto;padding:0 clamp(14px,3vw,28px) 40px}
+@media(prefers-color-scheme:dark){:root{--bg:#0c1511;--surface:#13201a;--ink:#e8f2ec;--muted:#93a99d;--line:#22342b;--soft:#182a21;--shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.3);--shadow-h:0 2px 4px rgba(0,0,0,.5),0 18px 40px rgba(0,0,0,.45)}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg)}
+main{max-width:1000px;margin:auto;padding:0 clamp(14px,3vw,28px) 40px}
+
+/* HERO */
 header{position:relative;overflow:hidden;margin:clamp(10px,2vw,22px) 0 0;border-radius:28px;color:#fff;padding:clamp(24px,4vw,44px);
-background:radial-gradient(600px 300px at 90% -10%,rgba(94,234,212,.45),transparent 60%),radial-gradient(500px 300px at 0% 110%,rgba(250,204,21,.22),transparent 60%),linear-gradient(135deg,#052e22,#047857 60%,#0d9488);
+background:radial-gradient(600px 300px at 90% -10%,rgba(125,211,252,.5),transparent 60%),radial-gradient(500px 300px at 0% 110%,rgba(250,204,21,.2),transparent 60%),linear-gradient(135deg,#052e22,#047857 60%,#0d9488);
 box-shadow:0 20px 50px rgba(6,78,59,.28)}
+header::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;background-image:radial-gradient(#fff 1.2px,transparent 1.2px);background-size:22px 22px}
 .hero{position:relative;z-index:1;display:flex;gap:clamp(16px,3vw,28px);align-items:center;flex-wrap:wrap}
 .hero img{width:clamp(96px,16vw,140px);border-radius:22px;background:rgba(255,255,255,.12);padding:6px;border:1px solid rgba(255,255,255,.3)}
+.eyebrow{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:4px 12px;border-radius:999px}
 h1{margin:.5rem 0 .2rem;font-size:clamp(2rem,5.5vw,3.4rem);font-weight:800;letter-spacing:-.035em;line-height:1.05}
 .sub{margin:0;opacity:.9}
-h2{margin:30px 0 12px;font-size:.85rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
-.parell{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.card{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:20px;padding:18px;box-shadow:0 8px 24px rgba(6,78,59,.07)}
-.nom{font-size:1.5rem;font-weight:800}
-a.btn,button.btn{display:inline-block;margin-top:12px;font:inherit;font-weight:700;color:var(--brand);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:9px 16px;background:var(--soft);cursor:pointer}
-.nota{margin-top:26px;color:var(--muted);max-width:60ch}.nota a{color:var(--brand);font-weight:700}
+
+/* CLASS WINDOWS */
+.finestres{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2.5vw,24px);margin-top:26px}
+.classe{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:clamp(20px,3vw,30px);box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s}
+.classe:hover{transform:translateY(-3px);box-shadow:var(--shadow-h)}
+.classe::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--c)}
+.classe::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:var(--c);opacity:.1;pointer-events:none}
+.cap{display:flex;align-items:center;gap:14px;margin-bottom:20px;position:relative;z-index:1}
+.badge{display:grid;place-items:center;width:64px;height:64px;border-radius:20px;background:var(--c);color:#fff;font-size:1.6rem;font-weight:800;letter-spacing:-.02em;box-shadow:0 8px 18px color-mix(in srgb,var(--c) 40%,transparent)}
+.cap h2{margin:0;font-size:1.5rem;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.cap small{color:var(--muted)}
+.opcions{display:grid;gap:12px;position:relative;z-index:1}
+.op{display:flex;align-items:center;gap:14px;width:100%;font:inherit;color:var(--ink);text-align:left;text-decoration:none;cursor:pointer;
+ padding:14px 16px;border:1px solid var(--line);border-radius:18px;background:var(--soft);transition:.18s}
+.op:hover{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--surface));transform:translateX(3px)}
+.op:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.op .ico{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--surface);font-size:1.35rem;border:1px solid var(--line)}
+.op b{display:block;font-weight:700}
+.op span.d{display:block;color:var(--muted);font-size:.85rem;line-height:1.3}
+.op .fletxa{margin-left:auto;font-weight:800;color:var(--c);transition:.18s}
+.op:hover .fletxa{transform:translateX(4px)}
+.op.primari{background:var(--c);border-color:var(--c);color:#fff}
+.op.primari .d{color:rgba(255,255,255,.88)}
+.op.primari .ico{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.3)}
+.op.primari .fletxa{color:#fff}
+.op.primari:hover{background:color-mix(in srgb,var(--c) 88%,#000);transform:translateX(3px)}
+
+.nota{margin-top:26px;padding:16px 20px;border-radius:18px;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
+.nota a{color:var(--brand);font-weight:700;word-break:break-word}
+
+/* MODAL */
 #finestra{color:var(--ink);border:0;padding:0;background:transparent;width:min(920px,94vw);max-height:94dvh;margin:3dvh auto}
-#finestra::backdrop{background:rgba(4,32,24,.55);backdrop-filter:blur(3px)}
-#finestra .card{margin:0;max-height:94dvh;overflow:auto;border-radius:26px;padding:clamp(18px,3vw,32px)}
+#finestra::backdrop{background:rgba(4,32,24,.55);backdrop-filter:blur(4px)}
+#finestra[open]{animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#detall{background:var(--surface);border:1px solid var(--line);max-height:94dvh;overflow:auto;border-radius:26px;padding:clamp(18px,3vw,32px)}
 .det-head{display:flex;align-items:center;justify-content:space-between;gap:14px}
-.det-head h2{margin:0;font-size:clamp(1.25rem,3vw,1.7rem);text-transform:none;letter-spacing:0;color:var(--ink);display:flex;align-items:center;gap:12px}
-.badge{display:inline-grid;place-items:center;min-width:48px;height:48px;padding:0 12px;border-radius:14px;color:#14231c;background:var(--c);font-weight:800}
-.tanca{font:inherit;font-weight:700;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+.det-head h2{margin:0;font-size:clamp(1.15rem,3vw,1.6rem);letter-spacing:-.02em;display:flex;align-items:center;gap:12px}
+.det-head .badge{width:auto;min-width:48px;height:48px;padding:0 12px;border-radius:14px;font-size:1.1rem;box-shadow:none}
+.tanca{flex:none;font:inherit;font-weight:700;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+.tanca:hover{background:var(--line)}
 .meta{color:var(--muted);margin:.3rem 0 14px}
 .bloc-dia{border:1.5px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:14px}
 .fila{display:grid;grid-template-columns:auto 1fr auto;gap:6px 16px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
+.fila:last-child{border-bottom:0}
 .fila.dia0{background:#eef7f0}.fila.dia1{background:#dcf0e2}.fila.dia2{background:#c4e6cf}.fila.dia3{background:#a9dcb9}.fila.dia4{background:#8ed1a3}.fila.dia5{background:#72c48c}.fila.dia6{background:#55b676}.fila.dia7{background:#3aa75f}
 @media(prefers-color-scheme:dark){.fila.dia0{background:#12241a}.fila.dia1{background:#16301f}.fila.dia2{background:#1a3d27}.fila.dia3{background:#1f4a2f}.fila.dia4{background:#245737}.fila.dia5{background:#2a643f}.fila.dia6{background:#307147}.fila.dia7{background:#367f4f}}
-.quan{font-weight:700;color:#064e3b;white-space:nowrap}
+.quan{font-weight:700;color:var(--brand-d);white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(prefers-color-scheme:dark){.quan{color:#6ee7b7}}
-.lliure{opacity:.6;font-style:italic;color:var(--muted)}
-.tipus{background:var(--soft);border-radius:999px;padding:3px 11px;font-size:.78rem;font-weight:700;color:var(--brand)}
+.lliure{opacity:.65;font-style:italic;color:var(--muted)}
+.tipus{background:var(--surface);border-radius:999px;padding:3px 11px;font-size:.78rem;font-weight:700;color:var(--brand)}
 .tipus.on{background:var(--brand);color:#fff}
-@media(max-width:600px){.parell{grid-template-columns:1fr}.fila{grid-template-columns:1fr auto}.quan{grid-column:1/-1}}
+@media(max-width:700px){.finestres{grid-template-columns:1fr}.fila{grid-template-columns:1fr auto}.quan{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><main>
+
 <header><div class="hero">
-<img src="logo.svg?v=3" alt="Logo entrevistes: tres persones assegudes en una taula">
-<div><h1>Xaloc</h1><p class="sub">El Bosc de la Pabordia · Entrevistes</p></div>
+ <img src="logo.svg?v=3" alt="Logo entrevistes: tres persones assegudes en una taula">
+ <div><span class="eyebrow">Entrevistes</span><h1>Xaloc</h1><p class="sub">El Bosc de la Pabordia</p></div>
 </div></header>
-<h2>Formulari</h2>
-<div class="parell">
-<div class="card"><div class="nom">XalA</div><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSel42DdON7tHt4gVgiIWmkO97ufXNtc6_91y7hie2dj4t-7-Q/viewform?usp=sf_link">📝 Formulari XalA</a></div>
-<div class="card"><div class="nom">XalB</div><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdxQE_EnvGSwu9rYRmahXYIDnMPJK0c3G_a_Z85IxDT9TxEsg/viewform?usp=sf_link">📝 Formulari XalB</a></div>
+
+<div class="finestres">
+ <section class="classe">
+  <div class="cap"><div class="badge">A</div><div><h2>Xaloc A</h2><small>Escull què vols fer</small></div></div>
+  <div class="opcions">
+   <a class="op primari" href="https://docs.google.com/forms/d/e/1FAIpQLSel42DdON7tHt4gVgiIWmkO97ufXNtc6_91y7hie2dj4t-7-Q/viewform?usp=sf_link">
+    <span class="ico">📝</span><span><b>Formulari</b><span class="d">Demana una franja d’entrevista</span></span><span class="fletxa">→</span></a>
+   <button class="op" data-resp="XalA">
+    <span class="ico">📋</span><span><b>Respostes</b><span class="d">Consulta els horaris i les franges lliures</span></span><span class="fletxa">→</span></button>
+  </div>
+ </section>
+
+ <section class="classe" style="--c:#6366f1">
+  <div class="cap"><div class="badge">B</div><div><h2>Xaloc B</h2><small>Escull què vols fer</small></div></div>
+  <div class="opcions">
+   <a class="op primari" href="https://docs.google.com/forms/d/e/1FAIpQLSdxQE_EnvGSwu9rYRmahXYIDnMPJK0c3G_a_Z85IxDT9TxEsg/viewform?usp=sf_link">
+    <span class="ico">📝</span><span><b>Formulari</b><span class="d">Demana una franja d’entrevista</span></span><span class="fletxa">→</span></a>
+   <button class="op" data-resp="XalB">
+    <span class="ico">📋</span><span><b>Respostes</b><span class="d">Consulta els horaris i les franges lliures</span></span><span class="fletxa">→</span></button>
+  </div>
+ </section>
 </div>
-<h2>Respostes</h2>
-<div class="parell">
-<div class="card"><div class="nom">XalA</div><button class="btn" data-resp="XalA">📋 Respostes XalA</button></div>
-<div class="card"><div class="nom">XalB</div><button class="btn" data-resp="XalB">📋 Respostes XalB</button></div>
-</div>
+
 <p class="nota">Omple el formulari i podràs consultar-lo poc després a les respostes.<br><br>
 Si vols reportar una incidència amb l’aplicació pots fer-ho al correu:
 <a href="mailto:entrevistes@escolaelboscdelapabordia.cat">entrevistes@escolaelboscdelapabordia.cat</a></p>
-<dialog id="finestra"><div class="card" id="detall"></div></dialog>
+
+<dialog id="finestra"><div id="detall"></div></dialog>
 </main><script>
 const RESP={XalA:'https://docs.google.com/spreadsheets/d/e/2PACX-1vQ38PX3P-ieGJrcTc7StZdg8H5VmEeQKOAvI0GFUF7PhzHe6Pf9O84UFjXVUqgHWeaGWE6QL5T7fePF/pubhtml?gid=668060144&single=true',XalB:'https://docs.google.com/spreadsheets/d/e/2PACX-1vT3Cssm5En0jT3SE8Yb3ZUouZk5U7rodXYlnZyIBpQIe8M98g4mSTDkkD2bMS52jLiXoqJGDpEIjMYQ/pubhtml?gid=432030036&single=true'};
+const COLOR={XalA:'#0ea5e9',XalB:'#6366f1'};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const abrev=q=>q.replace(/DILLUNS/i,'dl').replace(/DIMARTS/i,'dm').replace(/DIMECRES/i,'dx').replace(/DIJOUS/i,'dj').replace(/DIVENDRES/i,'dv');
 function parseCSV(txt){const files=[];let fila=[],camp='',q=false;
@@ -71,6 +123,7 @@ function parseCSV(txt){const files=[];let fila=[],camp='',q=false;
  if(camp||fila.length){fila.push(camp);files.push(fila)}return files}
 async function mostra(cls){
  const fin=document.getElementById('finestra'),det=document.getElementById('detall');
+ det.style.setProperty('--c',COLOR[cls]);
  if(!fin.open)fin.showModal();
  det.innerHTML='<p>Carregant '+esc(cls)+'…</p>';
  try{
@@ -90,7 +143,7 @@ async function mostra(cls){
    blocs[blocs.length-1].html.push('<div class="fila dia'+Math.min(7,dies.indexOf(d))+'"><span class="quan">'+esc(abrev(f.quan))+'</span>'+
    '<span'+(lliure?' class="lliure"':'')+'>'+(lliure?'lliure':esc(f.nom))+'</span>'+
    '<span>'+(f.tipus&&!lliure?'<span class="tipus'+(f.tipus=='On'?' on':'')+'">'+esc(f.tipus)+'</span>':'')+'</span></div>')});
-  det.innerHTML='<div class="det-head"><h2><span class="badge">'+esc(cls)+'</span><span>'+esc(titol.replace(/^[^.]*\.\s*/,''))+'</span></h2>'+
+  det.innerHTML='<div class="det-head"><h2><span class="badge" style="background:'+COLOR[cls]+';color:#fff">'+esc(cls)+'</span><span>'+esc(titol.replace(/^[^.]*\.\s*/,''))+'</span></h2>'+
    '<button class="tanca" id="tanca" aria-label="Tanca">✕</button></div>'+
    '<p class="meta">'+franges.length+' franges · '+(franges.length-demanades)+' lliures</p>'+
    blocs.map(b=>'<div class="bloc-dia">'+b.html.join('')+'</div>').join('');
