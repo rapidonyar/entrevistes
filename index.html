@@ -1,43 +1,148 @@
 <!DOCTYPE html><html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#064e3b">
 <title>Entrevistes · El Bosc de la Pabordia</title>
 <link rel="icon" href="logo.svg?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#17251f}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#eef6f1,#f7f9f7 320px)}
-main{max-width:1040px;margin:auto;padding:clamp(14px,3vw,32px)}
-header{background:linear-gradient(135deg,#064e3b,#047857 55%,#0d9488);color:#fff;border-radius:20px;padding:clamp(20px,3vw,32px);box-shadow:0 10px 30px rgba(6,78,59,.25)}
-h1{margin:0;font-size:clamp(1.7rem,4vw,2.6rem);font-weight:800;letter-spacing:-.02em}
-.sub{opacity:.92;margin:.35rem 0 0}.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.stat{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:8px 14px}
-.stat b{font-size:1.25rem;display:block;line-height:1.15}.stat span{font-size:.78rem;opacity:.9}
-.cerca{width:100%;font:inherit;padding:13px 16px;border:1px solid #cfe0d8;border-radius:14px;margin:16px 0 4px;background:#fff;box-shadow:0 2px 10px rgba(6,78,59,.06)}
-.grup{margin-top:18px}.grup h2{margin:0 0 8px;font-size:1rem;text-transform:uppercase;letter-spacing:.08em;color:#40604f;display:flex;align-items:center;gap:8px}
-.grup h2::before{content:"";width:12px;height:12px;border-radius:4px;background:var(--c)}
-.parell{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-button.cls{font:inherit;text-align:left;padding:16px;border:1px solid #dfe9e3;border-left:6px solid var(--c);border-radius:16px;background:#fff;cursor:pointer;transition:.15s}
-button.cls:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(6,78,59,.12)}
-button.cls.on{outline:2px solid var(--c);background:#f2faf5}
-button.cls .nom{font-size:1.2rem;font-weight:800}button.cls small{display:block;color:#5b6f66;margin-top:2px}
-.barra{height:6px;border-radius:3px;background:#e6efe9;margin-top:10px;overflow:hidden}.barra i{display:block;height:100%;background:var(--c);width:0;transition:width .6s}
-.card{background:#fff;border:1px solid #dfe9e3;border-radius:20px;padding:clamp(16px,2.5vw,28px);margin-top:22px;box-shadow:0 4px 18px rgba(6,78,59,.07)}
-.card h2{margin:0}.meta{color:#5b6f66;margin:.2rem 0 12px}
-table{width:100%;border-collapse:collapse}td,th{padding:9px 10px;border-bottom:1px solid #e6efe9;text-align:left}
-th{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:#40604f}
-tr.lliure td{color:#a7bcb0}tr.avui td{background:#fff7e0;font-weight:600}
-.dia0 td{background:#eef7f0}.dia1 td{background:#dcf0e2}.dia2 td{background:#c4e6cf}.dia3 td{background:#a9dcb9}.dia4 td{background:#8ed1a3}.dia5 td{background:#72c48c}.dia6 td{background:#55b676}.dia7 td{background:#3aa75f}
-.dia{font-weight:700;color:#064e3b;white-space:nowrap}.tipus.on{background:#065f46;color:#fff}.tipus{background:#e7f4ec;border-radius:999px;padding:1px 9px;font-size:.8rem;font-weight:700;color:#047857}
-.accions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.accions button{font:inherit;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid #cfe0d8;background:#fff;cursor:pointer}
-.accions button:hover{background:#e7f4ec}
-#estat{color:#5b6f66}footer{color:#7d9387;font-size:.85rem;margin:18px 2px}
-@media(max-width:560px){.parell{grid-template-columns:1fr 1fr;gap:8px}button.cls{padding:12px}td,th{padding:8px 6px}}
-@media print{.cerca,.accions,#grups{display:none}body{background:#fff}}
+:root{
+  --bg:#f4f8f5;--surface:#fff;--ink:#14231c;--muted:#61766b;--line:#e3ece6;--soft:#eef5f0;
+  --brand:#047857;--brand-d:#064e3b;--shadow:0 1px 2px rgba(6,78,59,.06),0 8px 24px rgba(6,78,59,.07);
+  --shadow-h:0 2px 4px rgba(6,78,59,.08),0 16px 36px rgba(6,78,59,.14);
+  --r:20px;
+  font:16px/1.5 "Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink)
+}
+@media(prefers-color-scheme:dark){:root{
+  --bg:#0c1511;--surface:#13201a;--ink:#e8f2ec;--muted:#93a99d;--line:#22342b;--soft:#182a21;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);--shadow-h:0 2px 4px rgba(0,0,0,.5),0 16px 36px rgba(0,0,0,.45)}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg)}
+main{max-width:1080px;margin:auto;padding:0 clamp(14px,3vw,28px) 40px}
+
+/* HERO */
+header{position:relative;overflow:hidden;margin:clamp(10px,2vw,22px) 0 0;border-radius:28px;color:#fff;
+  padding:clamp(24px,4vw,44px);
+  background:
+   radial-gradient(600px 300px at 90% -10%,rgba(94,234,212,.45),transparent 60%),
+   radial-gradient(500px 300px at 0% 110%,rgba(250,204,21,.22),transparent 60%),
+   linear-gradient(135deg,#052e22,#047857 60%,#0d9488);
+  box-shadow:0 20px 50px rgba(6,78,59,.28)}
+header::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;
+  background-image:radial-gradient(#fff 1.2px,transparent 1.2px);background-size:22px 22px}
+.hero{position:relative;z-index:1;display:flex;gap:clamp(16px,3vw,28px);align-items:center;flex-wrap:wrap}
+.hero img{width:clamp(96px,16vw,140px);border-radius:22px;background:rgba(255,255,255,.12);padding:6px;
+  border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(6px)}
+.eyebrow{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);padding:4px 12px;border-radius:999px}
+h1{margin:.5rem 0 .2rem;font-size:clamp(2rem,5.5vw,3.4rem);font-weight:800;letter-spacing:-.035em;line-height:1.05}
+.sub{margin:0;opacity:.9;max-width:46ch}
+.stats{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+.stat{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:12px 16px;backdrop-filter:blur(8px)}
+.stat b{display:block;font-size:clamp(1.4rem,3.4vw,2rem);font-weight:800;line-height:1.1;letter-spacing:-.02em}
+.stat span{font-size:.78rem;opacity:.9}
+
+/* SEARCH */
+.cercabar{position:sticky;top:0;z-index:20;padding:14px 0 6px;margin-top:6px;
+  background:linear-gradient(var(--bg) 70%,transparent)}
+.cerca-wrap{position:relative}
+.cerca-wrap svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--muted);pointer-events:none}
+.cerca{width:100%;font:inherit;color:var(--ink);padding:15px 18px 15px 46px;border:1px solid var(--line);border-radius:999px;
+  background:var(--surface);box-shadow:var(--shadow);outline:none;transition:.2s}
+.cerca:focus{border-color:var(--brand);box-shadow:0 0 0 4px rgba(4,120,87,.15),var(--shadow)}
+.cerca::placeholder{color:var(--muted)}
+
+/* LEVELS + CARDS */
+.grup{margin-top:26px}
+.grup h2{margin:0 0 10px;font-size:.82rem;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);display:flex;align-items:center;gap:10px}
+.grup h2::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 22%,transparent)}
+.grup h2::after{content:"";flex:1;height:1px;background:var(--line)}
+.parell{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+button.cls{position:relative;overflow:hidden;font:inherit;color:inherit;text-align:left;padding:18px 18px 16px;
+  border:1px solid var(--line);border-radius:var(--r);background:var(--surface);cursor:pointer;
+  box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s,border-color .2s}
+button.cls::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--c)}
+button.cls:hover{transform:translateY(-3px);box-shadow:var(--shadow-h);border-color:color-mix(in srgb,var(--c) 45%,var(--line))}
+button.cls:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+button.cls.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 8%,var(--surface))}
+button.cls .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+button.cls .nom{font-size:1.5rem;font-weight:800;letter-spacing:-.02em}
+button.cls .pct{font-size:.74rem;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);padding:3px 9px;border-radius:999px}
+button.cls small{display:block;color:var(--muted);margin-top:4px;font-size:.85rem}
+.barra{height:7px;border-radius:4px;background:var(--soft);margin-top:12px;overflow:hidden}
+.barra i{display:block;height:100%;background:var(--c);width:0;border-radius:4px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.carrega small{color:transparent;position:relative;width:70%;border-radius:6px;background:linear-gradient(90deg,var(--soft),var(--line),var(--soft));background-size:200% 100%;animation:sk 1.2s infinite}
+@keyframes sk{to{background-position:-200% 0}}
+
+/* DETAIL */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:clamp(18px,3vw,32px);margin-top:30px;
+  box-shadow:var(--shadow);scroll-margin-top:84px;animation:pop .35s ease}
+@keyframes pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.det-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between}
+.det-head h2{margin:0;font-size:clamp(1.25rem,3vw,1.7rem);letter-spacing:-.02em;display:flex;align-items:center;gap:12px}
+.badge{display:inline-grid;place-items:center;min-width:48px;height:48px;padding:0 12px;border-radius:14px;color:#fff;background:var(--c,var(--brand));font-weight:800}
+.meta{color:var(--muted);margin:.3rem 0 14px}
+.filtre{font:inherit;font-weight:600;font-size:.85rem;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+.filtre[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+
+.llista{display:flex;flex-direction:column}
+.fila{display:grid;grid-template-columns:auto 1fr auto;gap:6px 16px;align-items:center;padding:12px 14px;border-radius:14px;
+  border:1px solid transparent;border-bottom-color:var(--line)}
+.fila.cls3{grid-template-columns:44px auto 1fr auto}
+.fila:hover{background:var(--soft)}
+.fila .quan{font-weight:700;color:var(--brand-d);white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(prefers-color-scheme:dark){.fila .quan{color:#6ee7b7}}
+.fila .nom{font-weight:500}
+.fila.canvi{margin-top:14px;border-top:1px dashed var(--line)}
+.fila.lliure{opacity:.6}
+.fila.lliure .nom{color:var(--muted);font-style:italic}
+.fila.lliure .nom::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#34d399;margin-right:8px}
+.fila.avui{background:#fff6dc;border-color:#f3d36b}
+@media(prefers-color-scheme:dark){.fila.avui{background:#3a3012;border-color:#8a7220}}
+.fila .avui-tag{font-size:.65rem;font-weight:800;letter-spacing:.08em;background:#f59e0b;color:#fff;padding:2px 8px;border-radius:999px;margin-left:8px;vertical-align:middle}
+.cl{font-weight:800;color:var(--c,var(--brand))}
+.tipus{background:var(--soft);border-radius:999px;padding:3px 11px;font-size:.78rem;font-weight:700;color:var(--brand);white-space:nowrap}
+.tipus.on{background:var(--brand);color:#fff}
+.accions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.accions button{font:inherit;font-weight:600;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:.15s}
+.accions button:hover{background:var(--soft);border-color:var(--brand)}
+#estat{color:var(--muted);margin:0}
+.buit{text-align:center;color:var(--muted);padding:26px 0}
+footer{color:var(--muted);font-size:.85rem;margin:26px 4px 0;text-align:center}
+
+@media(max-width:600px){
+  .parell{gap:10px}
+  button.cls{padding:14px 14px 12px}button.cls .nom{font-size:1.25rem}
+  .stats{gap:8px}.stat{padding:10px 12px}
+  .fila,.fila.cls3{grid-template-columns:1fr auto}
+  .fila .quan{grid-column:1/-1;font-size:.9rem}
+  .fila.cls3 .cl{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{.cercabar,.accions,#grups,.filtre,header::after{display:none}body{background:#fff}header{box-shadow:none}.card{box-shadow:none;border:0}}
 </style></head><body><main>
-<header><div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><img src="logo.svg?v=3" alt="Logo entrevistes: tres persones assegudes en una taula" style="width:150px;border-radius:14px"><div><h1>Entrevistes</h1><p class="sub">El Bosc de la Pabordia · horaris per classe, actualitzats des del full de dades</p>
-</div></div><div class="stats"><div class="stat"><b id="st-total">…</b><span>entrevistes demanades</span></div>
-<div class="stat"><b>18</b><span>classes</span></div>
-<div class="stat"><b id="st-lliures">…</b><span>franges lliures</span></div></div></header>
-<input class="cerca" id="cerca" type="search" placeholder="🔎 Cerca un nen o una nena a qualsevol classe…">
+
+<header>
+ <div class="hero">
+  <img src="logo.svg?v=3" alt="Logo entrevistes: tres persones assegudes en una taula">
+  <div>
+   <span class="eyebrow">Curs en marxa</span>
+   <h1>Entrevistes</h1>
+   <p class="sub">El Bosc de la Pabordia · horaris per classe, actualitzats des del full de dades</p>
+  </div>
+ </div>
+ <div class="stats">
+  <div class="stat"><b id="st-total">…</b><span>entrevistes demanades</span></div>
+  <div class="stat"><b>18</b><span>classes</span></div>
+  <div class="stat"><b id="st-lliures">…</b><span>franges lliures</span></div>
+ </div>
+</header>
+
+<div class="cercabar"><div class="cerca-wrap">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+ <input class="cerca" id="cerca" type="search" placeholder="Cerca un nen o una nena a qualsevol classe…" aria-label="Cerca un nen o una nena">
+</div></div>
+
 <div id="grups"></div>
 <div class="card" id="detall"><p id="estat">Prem una classe per veure’n els horaris.</p></div>
 <footer>Dades en directe del full «Entrevistes Bosc». Si canvies horaris o noms al full, aquesta pàgina ho reflecteix sense tocar-la.</footer>
@@ -45,6 +150,8 @@ tr.lliure td{color:#a7bcb0}tr.avui td{background:#fff7e0;font-weight:600}
 const LINKS={"XalA": "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ38PX3P-ieGJrcTc7StZdg8H5VmEeQKOAvI0GFUF7PhzHe6Pf9O84UFjXVUqgHWeaGWE6QL5T7fePF/pubhtml?gid=668060144&single=true", "PonA": "https://docs.google.com/spreadsheets/d/e/2PACX-1vS-qtw0003p_6Ep6pnvhOhGNSzTfAu9ewIqzik_mpzG42MnqsCDEvR7wRRz_vD1-0r_0g6IQNoEFUDz/pubhtml?gid=279325234&single=true", "TramA": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRlLUoaH84krB-C3ygrn9-pL_qGVC1VxtndGE6uzsK4LCAJp0GTZ8ALloHfwjeeiYfG6q1L8rTXkvPC/pubhtml?gid=1083122892&single=true", "XalB": "https://docs.google.com/spreadsheets/d/e/2PACX-1vT3Cssm5En0jT3SE8Yb3ZUouZk5U7rodXYlnZyIBpQIe8M98g4mSTDkkD2bMS52jLiXoqJGDpEIjMYQ/pubhtml?gid=432030036&single=true", "PonB": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSRrc4BgOo89C0CxxsT9cQsf-oJ54rzLeG-fLQO-mGMiUnvvrYQCBngtLGmgtoZB77m9Ww2gN2wZCvZ/pubhtml?gid=353850711&single=true", "TramB": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTC7UB-RxbRMD-ZH5Z6bBga6C78sxSq6XuftD7kXYq7UC6X2bREv6P1eElAXN5_XYJCVpIJpYW-I1Hh/pubhtml?gid=1690924609&single=true", "1rA": "https://docs.google.com/spreadsheets/d/e/2PACX-1vQiMLvfvifs05LblVuUtWkr_EeKACfX1A0TrUgwld0p9J9y_qwc-0PoUSpx0YswDUQh9L1VctQ-fNAT/pubhtml?gid=1545136919&single=true", "2nA": "https://docs.google.com/spreadsheets/d/e/2PACX-1vQbtUZuU3g0rQYaV1C0VN6WiFndI-arWqFEF1PEh58xQ5LtVCWQXe0dd_lz-TZ4yg0Vp26izcUjzDIt/pubhtml?gid=963266859&single=true", "3rA": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSLVxZOXgqEDZPe23f1t1kvdP-g6QwwSSzznM_Upm5Sa_A81ZxjCqNcpyzsfD9iZrKRpNEhIEhR0IBc/pubhtml?gid=1174611962&single=true", "1rB": "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ7odvBieoYsrIpsDIxIN_k4JVFetyqF3rm7b1Spf_WdjpRxS-JqCZqkpe5x-955aVwoum-i99jQb76/pubhtml?gid=136777762&single=true", "2nB": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTA5d3WTSlCVrDNh4f3etSwze974znOm6awsDqQRN265JQ2fsWsbYo8OA8ExQh_Iy2PBaJIpXKq4OId/pubhtml?gid=452309450&single=true", "3rB": "https://docs.google.com/spreadsheets/d/e/2PACX-1vS6NP1dXj2JWAfBFtfaFT9edzbvSp5hMUMsGxdeWt7NFO78y1md3gmsqP4z0UaDEtoOMjJWDHdupgS5/pubhtml?gid=431368639&single=true", "4tA": "https://docs.google.com/spreadsheets/d/e/2PACX-1vQcVSjKnAd74wLb8ABAY1ogXM19WwXeCn0lVn2SqCS4j6v1QlaSggS4VqmTADyChiIXIPMvWbpRKI1N/pubhtml?gid=1518437294&single=true", "5èA": "https://docs.google.com/spreadsheets/d/e/2PACX-1vThwWMtCUMQqaviGCtwEe2LXJ_UINVf0N230DWDoUHeIoqw-rioVh4-BEXA3g0kRx6-Lv3Dq59sOvcx/pubhtml?gid=1661347237&single=true", "6èA": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTouSZaZnZtFHoz8NrhaukmeS1-1azw-QfT_akAPVH1vHk82oT5a37dCqNkpdvVFT0pJUNlwFQneype/pubhtml?gid=985178094&single=true", "4tB": "https://docs.google.com/spreadsheets/d/e/2PACX-1vS1k8yNylogY-i9jTZa1JZeb0RQHaPmQIYQDuFl9iNcj64QybZCIHjGnr7jNRWkB2Ed7QLCTsEzu4uJ/pubhtml?gid=1614007695&single=true", "5èB": "https://docs.google.com/spreadsheets/d/e/2PACX-1vQkDRhGlso0fZ7IQsVqPHeuwFXFXkGojgc2F6WfFacgfO_v6wKeaOMpCzBO4lNpMioxW2zeJh9gPOjM/pubhtml?gid=598509524&single=true", "6èB": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRPL591i0wH5DmPyJ7rwPhDAypl7EX6AZj51wYy9eNIq6mPEGhCqvIjcqhKvyhnyBUMjBa90xPGOnd7/pubhtml?gid=2114946431&single=true"};
 const NIVELLS=[["Xaloc","#0ea5e9","Xal"],["Ponent","#f59e0b","Pon"],["Tramuntana","#8b5cf6","Tram"],
 ["1r","#10b981","1r"],["2n","#06b6d4","2n"],["3r","#3b82f6","3r"],["4t","#ec4899","4t"],["5è","#f97316","5è"],["6è","#ef4444","6è"]];
+const colorDe=cls=>(NIVELLS.find(n=>cls.startsWith(n[2]))||[0,'#047857'])[1];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const csvUrl=u=>u.replace('/pubhtml?','/pub?')+'&output=csv';
 function parseCSV(t){const rows=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];
  if(q){if(ch=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=ch}
@@ -60,42 +167,68 @@ async function dades(cls){if(!cache[cls]){let t=null;for(let i=0;i<4&&t===null;i
  const n=parseInt((titol.match(/(\d+)\s+entrevistes/)||[])[1])||files.filter(f=>f.nom&&f.nom!='-').length;
  const lliures=files.filter(f=>!f.nom||f.nom=='-').length;
  cache[cls]={titol,files,n,lliures}}return cache[cls]}
+
 const grups=document.getElementById('grups');
 for(const [nom,color,prefix] of NIVELLS){const g=document.createElement('section');g.className='grup';g.style.setProperty('--c',color);
  g.innerHTML='<h2>'+nom+'</h2>';const p=document.createElement('div');p.className='parell';
- for(const lletra of ['A','B']){const cls=prefix+lletra;const b=document.createElement('button');b.className='cls';b.dataset.cls=cls;
-  b.innerHTML='<span class="nom">'+cls+'</span><small>carregant…</small><div class="barra"><i></i></div>';
+ for(const lletra of ['A','B']){const cls=prefix+lletra;const b=document.createElement('button');b.className='cls carrega';b.dataset.cls=cls;
+  b.innerHTML='<div class="top"><span class="nom">'+cls+'</span><span class="pct"></span></div><small>carregant…</small><div class="barra"><i></i></div>';
   b.onclick=()=>mostra(cls);p.appendChild(b)}
  g.appendChild(p);grups.appendChild(g)}
+
 const avui=new Date();const avuiTxt=String(avui.getDate()).padStart(2,'0')+'/'+String(avui.getMonth()+1).padStart(2,'0');
-function taula(files,ambClasse){const dies=[...new Set(files.map(f=>(f.quan.match(/\d{2}\/\d{2}/)||[''])[0]))];
- return '<table><thead><tr>'+(ambClasse?'<th>Classe</th>':'')+'<th>Dia i hora</th><th>Nen/a</th><th></th></tr></thead><tbody>'+
- files.map(f=>{const cls=f.cls||'';const lliure=!f.nom||f.nom=='-';
-  return '<tr class="dia'+Math.min(7,dies.indexOf((f.quan.match(/\d{2}\/\d{2}/)||[''])[0]))+(lliure?' lliure':'')+(f.quan.includes(avuiTxt)?' avui':'')+'">'+(ambClasse?'<td><b>'+cls+'</b></td>':'')+
-  '<td class="dia">'+f.quan.replace(/DILLUNS/i,'dl').replace(/DIMARTS/i,'dm').replace(/DIMECRES/i,'dx').replace(/DIJOUS/i,'dj').replace(/DIVENDRES/i,'dv')+'</td><td>'+(lliure?'lliure':f.nom)+'</td><td>'+(f.tipus&&!lliure?'<span class="tipus'+(f.tipus=='On'?' on':'')+'">'+f.tipus+'</span>':'')+'</td></tr>'}).join('')+'</tbody></table>'}
+const dataDe=f=>(f.quan.match(/\d{2}\/\d{2}/)||[''])[0];
+const abrev=s=>esc(s).replace(/DILLUNS/i,'dl').replace(/DIMARTS/i,'dm').replace(/DIMECRES/i,'dx').replace(/DIJOUS/i,'dj').replace(/DIVENDRES/i,'dv');
+
+function llista(files,ambClasse){
+ return '<div class="llista">'+files.map((f,i)=>{
+  const lliure=!f.nom||f.nom=='-';const canvi=i>0&&dataDe(f)!==dataDe(files[i-1]);
+  const cls=f.cls||'';const c=cls?colorDe(cls):'';
+  const esAvui=f.quan.includes(avuiTxt);
+  return '<div class="fila'+(ambClasse?' cls3':'')+(lliure?' lliure':'')+(esAvui?' avui':'')+(canvi?' canvi':'')+'"'+(c?' style="--c:'+c+'"':'')+'>'+
+   (ambClasse?'<span class="cl">'+esc(cls)+'</span>':'')+
+   '<span class="quan">'+abrev(f.quan)+(esAvui?'<span class="avui-tag">AVUI</span>':'')+'</span>'+
+   '<span class="nom">'+(lliure?'lliure':esc(f.nom))+'</span>'+
+   '<span>'+(f.tipus&&!lliure?'<span class="tipus'+(f.tipus=='On'?' on':'')+'">'+esc(f.tipus)+'</span>':'')+'</span></div>'}).join('')+'</div>'}
+
+let nomesLliures=false;
 async function mostra(cls){document.querySelectorAll('button.cls').forEach(b=>b.classList.toggle('on',b.dataset.cls==cls));
  history.replaceState(null,'','#'+encodeURIComponent(cls));
- const det=document.getElementById('detall');det.innerHTML='<p id="estat">Carregant '+cls+'…</p>';
+ const det=document.getElementById('detall');det.innerHTML='<p id="estat">Carregant '+esc(cls)+'…</p>';
  try{const d=await dades(cls);
-  det.innerHTML='<h2>'+d.titol+'</h2><p class="meta">'+d.files.length+' franges · '+d.lliures+' lliures</p>'+taula(d.files,false)+
-  '<div class="accions"><button onclick="window.print()">🖨️ Imprimeix</button>'+
-  '<button id="copia">🔗 Copia l’enllaç d’aquesta classe</button></div>';
+  const pinta=()=>{const fs=nomesLliures?d.files.filter(f=>!f.nom||f.nom=='-'):d.files;
+   document.getElementById('llistat').innerHTML=fs.length?llista(fs,false):'<p class="buit">No hi ha cap franja lliure.</p>'};
+  det.style.setProperty('--c',colorDe(cls));
+  det.innerHTML='<div class="det-head"><h2><span class="badge">'+esc(cls)+'</span><span>'+esc(d.titol)+'</span></h2>'+
+   '<button class="filtre" id="filtre" aria-pressed="'+nomesLliures+'">Només franges lliures</button></div>'+
+   '<p class="meta">'+d.files.length+' franges · '+d.lliures+' lliures</p><div id="llistat"></div>'+
+   '<div class="accions"><button onclick="window.print()">🖨️ Imprimeix</button>'+
+   '<button id="copia">🔗 Copia l’enllaç d’aquesta classe</button></div>';
+  pinta();
+  document.getElementById('filtre').onclick=e=>{nomesLliures=!nomesLliures;e.currentTarget.setAttribute('aria-pressed',nomesLliures);pinta()};
   document.getElementById('copia').onclick=async e=>{await navigator.clipboard.writeText(location.href);e.target.textContent='✅ Enllaç copiat'};
   det.scrollIntoView({behavior:'smooth',block:'start'});
- }catch(e){det.innerHTML='<p id="estat">No s’ha pogut carregar '+cls+'. Torna-ho a provar.</p>'}}
-(async()=>{let total=0,lliures=0,max=0;const res={};
- for(const cls of Object.keys(LINKS)){try{const d=await dades(cls);res[cls]=d;total+=d.n;lliures+=d.lliures;max=Math.max(max,d.n)}catch(e){}}
- for(const [cls,d] of Object.entries(res)){const b=document.querySelector('button[data-cls="'+cls+'"]');
-  if(b){b.querySelector('small').textContent=d.n+' entrevistes · '+d.lliures+' lliures';
-  b.querySelector('.barra i').style.width=Math.round(d.n/(d.n+d.lliures)*100)+'%'}}
+ }catch(e){det.innerHTML='<p id="estat">No s’ha pogut carregar '+esc(cls)+'. Torna-ho a provar.</p>'}}
+
+(async()=>{let total=0,lliures=0;const res={};
+ await Promise.all(Object.keys(LINKS).map(async cls=>{try{res[cls]=await dades(cls)}catch(e){}}));
+ for(const [cls,d] of Object.entries(res)){total+=d.n;lliures+=d.lliures;
+  const b=document.querySelector('button[data-cls="'+cls+'"]');
+  if(b){b.classList.remove('carrega');const pct=Math.round(d.n/(d.n+d.lliures||1)*100);
+   b.querySelector('small').textContent=d.n+' entrevistes · '+d.lliures+' lliures';
+   b.querySelector('.pct').textContent=pct+'%';
+   requestAnimationFrame(()=>b.querySelector('.barra i').style.width=pct+'%')}}
  document.getElementById('st-total').textContent=total;
  document.getElementById('st-lliures').textContent=lliures;
  const inicial=decodeURIComponent(location.hash.slice(1));if(LINKS[inicial])mostra(inicial)})();
-document.getElementById('cerca').addEventListener('input',async e=>{
+
+let timer;
+document.getElementById('cerca').addEventListener('input',e=>{clearTimeout(timer);timer=setTimeout(async()=>{
  const q=e.target.value.trim().toLowerCase();if(q.length<2)return;
- const det=document.getElementById('detall');det.innerHTML='<p id="estat">Cercant…</p>';let out=[];
+ const det=document.getElementById('detall');det.style.removeProperty('--c');det.innerHTML='<p id="estat">Cercant…</p>';let out=[];
  for(const cls of Object.keys(LINKS)){try{const d=await dades(cls);
   for(const f of d.files)if(f.nom.toLowerCase().includes(q))out.push({...f,cls})}catch(err){}}
- det.innerHTML='<h2>Resultats per a «'+e.target.value.trim()+'»</h2><p class="meta">'+out.length+' coincidències</p>'+
-  (out.length?taula(out,true):'<p id="estat">Cap resultat.</p>')});
+ det.innerHTML='<h2 style="margin:0">Resultats per a «'+esc(e.target.value.trim())+'»</h2><p class="meta">'+out.length+' coincidències</p>'+
+  (out.length?llista(out,true):'<p class="buit">Cap resultat.</p>');
+ det.scrollIntoView({behavior:'smooth',block:'start'})},250)});
 </script></body></html>
