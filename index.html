@@ -181,7 +181,7 @@ async function dades(cls){if(!cache[cls]){let t=null;for(let i=0;i<4&&t===null;i
  cache[cls]={titol,files,n,lliures}}return cache[cls]}
 
 const grups=document.getElementById('grups');
-const FILES=[['Infantil',NIVELLS.slice(0,3)],['1r i 2n',NIVELLS.slice(3,5)],['3r i 4t',NIVELLS.slice(5,7)],['5è i 6è',NIVELLS.slice(7,9)]];
+const FILES=[['Educació Infantil: Xaloc a Tramuntana',NIVELLS.slice(0,3)],['Cicle inicial: 1r i 2n',NIVELLS.slice(3,5)],['Cicle mitjà: 3r i 4t',NIVELLS.slice(5,7)],['Cicle superior: 5è i 6è',NIVELLS.slice(7,9)]];
 for(const [titol,nivells] of FILES){const g=document.createElement('section');g.className='grup';g.style.setProperty('--c',nivells[0][1]);
  g.innerHTML='<h2>'+titol+'</h2>';const p=document.createElement('div');p.className='parell'+(nivells.length>2?' sis':'');
  for(const [nom,color,prefix] of nivells)for(const lletra of ['A','B']){const cls=prefix+lletra;const b=document.createElement('button');b.className='cls carrega';b.dataset.cls=cls;b.style.setProperty('--c',color);
