@@ -121,16 +121,16 @@ footer{color:var(--muted);font-size:.85rem;margin:26px 4px 0;text-align:center}
   .fila.cls3 .cl{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media print{.cercabar,.accions,#grups,.filtre,header::after{display:none}body{background:#fff}header{box-shadow:none}.card{box-shadow:none;border:0}}
+@media print{header,.cercabar,.accions,#grups,.filtre,.det-head,.meta,footer{display:none!important}body{background:#fff}.card{box-shadow:none;border:0;margin:0;padding:0}.fila{break-inside:avoid}}
 </style></head><body><main>
 
 <header>
  <div class="hero">
   <img src="logo.svg?v=3" alt="Logo entrevistes: tres persones assegudes en una taula">
   <div>
-   <span class="eyebrow">Curs en marxa</span>
+   
    <h1>Entrevistes</h1>
-   <p class="sub">El Bosc de la Pabordia · horaris per classe, actualitzats des del full de dades</p>
+   <p class="sub">El Bosc de la Pabordia · Horaris per classe</p>
   </div>
  </div>
  <div class="stats">
@@ -174,7 +174,7 @@ const grups=document.getElementById('grups');
 for(const [nom,color,prefix] of NIVELLS){const g=document.createElement('section');g.className='grup';g.style.setProperty('--c',color);
  g.innerHTML='<h2>'+nom+'</h2>';const p=document.createElement('div');p.className='parell';
  for(const lletra of ['A','B']){const cls=prefix+lletra;const b=document.createElement('button');b.className='cls carrega';b.dataset.cls=cls;
-  b.innerHTML='<div class="top"><span class="nom">'+cls+'</span><span class="pct"></span></div><small>carregant…</small><div class="barra"><i></i></div>';
+  b.innerHTML='<div class="top"><span class="nom">'+cls+'</span></div><small>carregant…</small><div class="barra"><i></i></div>';
   b.onclick=()=>mostra(cls);p.appendChild(b)}
  g.appendChild(p);grups.appendChild(g)}
 
@@ -219,7 +219,7 @@ async function mostra(cls){document.querySelectorAll('button.cls').forEach(b=>b.
   const b=document.querySelector('button[data-cls="'+cls+'"]');
   if(b){b.classList.remove('carrega');const pct=Math.round(d.n/(d.n+d.lliures||1)*100);
    b.querySelector('small').textContent=d.n+' entrevistes · '+d.lliures+' lliures';
-   b.querySelector('.pct').textContent=pct+'%';
+   
    requestAnimationFrame(()=>b.querySelector('.barra i').style.width=pct+'%')}}
  document.getElementById('st-total').textContent=total;
  document.getElementById('st-lliures').textContent=lliures;
