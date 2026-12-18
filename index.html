@@ -117,6 +117,8 @@ button.cls small{display:block;color:var(--muted);margin-top:4px;font-size:.85re
 .cl{font-weight:800;color:color-mix(in srgb,var(--c,var(--brand)) 70%,#000)}
 .tipus{background:var(--soft);border-radius:999px;padding:3px 11px;font-size:.78rem;font-weight:700;color:var(--brand);white-space:nowrap}
 .tipus.on{background:var(--brand);color:#fff}
+.cal{display:inline-grid;place-items:center;width:30px;height:30px;margin-left:8px;border-radius:50%;background:var(--surface);border:1px solid var(--line);text-decoration:none;font-size:.9rem;vertical-align:middle}
+.cal:hover{transform:scale(1.08)}
 .accions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 .accions button{font:inherit;font-weight:600;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:.15s}
 .accions button:hover{background:var(--soft);border-color:var(--brand)}
@@ -135,7 +137,7 @@ footer{color:var(--muted);font-size:.85rem;margin:26px 4px 0;text-align:center}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @page{margin:12mm}
 .print-titol{display:none}
-@media print{header,.cercabar,.accions,#grups,.filtre,.det-head,.meta,footer{display:none!important}
+@media print{header,.cercabar,.accions,#grups,.filtre,.det-head,.meta,footer,.cal{display:none!important}
 #finestra{position:static!important;width:auto!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;overflow:visible!important}
 #finestra .card{max-height:none!important;overflow:visible!important}
 body{background:#fff;font-size:11px}main{padding:0}.card{box-shadow:none;border:0;margin:0;padding:0}
@@ -204,6 +206,20 @@ const avui=new Date();const avuiTxt=String(avui.getDate()).padStart(2,'0')+'/'+S
 const dataDe=f=>(f.quan.match(/\d{2}\/\d{2}/)||[''])[0];
 const abrev=s=>esc(s).replace(/DILLUNS/i,'dl').replace(/DIMARTS/i,'dm').replace(/DIMECRES/i,'dx').replace(/DIJOUS/i,'dj').replace(/DIVENDRES/i,'dv');
 
+function enllacCal(cls,f){
+ const m=f.quan.match(/(\d{1,2})\/(\d{1,2})[^0-9]*(\d{1,2})\.(\d{2})\s*-\s*(\d{1,2})\.(\d{2})/);
+ if(!m||!cls)return '';
+ const ara=new Date();let any=ara.getFullYear();
+ const dia=+m[1],mes=+m[2];
+ if(new Date(any,mes-1,dia)<new Date(ara.getFullYear(),ara.getMonth(),ara.getDate()))any++;
+ const p2=n=>String(n).padStart(2,'0');
+ const ini=any+p2(mes)+p2(dia)+'T'+p2(+m[3])+m[4]+'00';
+ const fi=any+p2(mes)+p2(dia)+'T'+p2(+m[5])+m[6]+'00';
+ const titol='Entrevista '+cls+' – '+f.nom;
+ const detalls='Entrevista amb la tutoria de '+cls+' a El Bosc de la Pabordia.'+(f.tipus?' Modalitat: '+(f.tipus=='On'?'en línia':'presencial')+'.':'');
+ return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(titol)+
+  '&dates='+ini+'/'+fi+'&details='+encodeURIComponent(detalls)+'&location='+encodeURIComponent('El Bosc de la Pabordia, Carrer Riera de Mus, 25, 17003 Girona');
+}
 function llista(files,ambClasse){
  const dies=[...new Set(files.map(dataDe))];
  const fila=(f,i)=>{
@@ -214,7 +230,9 @@ function llista(files,ambClasse){
    (ambClasse?'<span class="cl">'+esc(cls)+'</span>':'')+
    '<span class="quan">'+abrev(f.quan)+(esAvui?'<span class="avui-tag">AVUI</span>':'')+'</span>'+
    '<span class="nom">'+(lliure?'lliure':esc(f.nom))+'</span>'+
-   '<span>'+(f.tipus&&!lliure?'<span class="tipus'+(f.tipus=='On'?' on':'')+'">'+esc(f.tipus)+'</span>':'')+'</span></div>'};
+   '<span>'+(f.tipus&&!lliure?'<span class="tipus'+(f.tipus=='On'?' on':'')+'">'+esc(f.tipus)+'</span>':'')+
+   (!lliure&&enllacCal(cls,f)?'<a class="cal" target="_blank" rel="noopener" title="Guarda l’entrevista al calendari" aria-label="Guarda l’entrevista al calendari" href="'+enllacCal(cls,f)+'">📅</a>':'')+
+   '</span></div>'};
  if(ambClasse)return '<div class="llista">'+files.map(fila).join('')+'</div>';
  const blocs=[];files.forEach((f,i)=>{const d=dataDe(f);
   if(!blocs.length||blocs[blocs.length-1].d!==d)blocs.push({d,html:[]});
@@ -225,7 +243,7 @@ let nomesLliures=false;
 async function mostra(cls){document.querySelectorAll('button.cls').forEach(b=>b.classList.toggle('on',b.dataset.cls==cls));
  history.replaceState(null,'','#'+encodeURIComponent(cls));
  const det=document.getElementById('detall');const fin=document.getElementById('finestra');if(!fin.open)fin.showModal();det.innerHTML='<p id="estat">Carregant '+esc(cls)+'…</p>';
- try{const d=await dades(cls);
+ try{const d=await dades(cls);d.files.forEach(f=>f.cls=cls);
   const pinta=()=>{const fs=nomesLliures?d.files.filter(f=>!f.nom||f.nom=='-'):d.files;
    document.getElementById('llistat').innerHTML=fs.length?llista(fs,false):'<p class="buit">No hi ha cap franja lliure.</p>'};
   det.style.setProperty('--c',colorDe(cls));
@@ -292,7 +310,7 @@ document.getElementById('cerca').addEventListener('input',e=>{clearTimeout(timer
   det.innerHTML='<p id="estat">Prem una classe per veure’n els horaris.</p>';return}
  const det=document.getElementById('detall');const fin2=document.getElementById('finestra');if(!fin2.open)fin2.showModal();det.style.removeProperty('--c');det.innerHTML='<p id="estat">Cercant…</p>';let out=[];
  const ORDRE=['XalA','XalB','PonA','PonB','TramA','TramB','1rA','1rB','2nA','2nB','3rA','3rB','4tA','4tB','5èA','5èB','6èA','6èB'];
- for(const cls of ORDRE){try{const d=await dades(cls);
+ for(const cls of ORDRE){try{const d=await dades(cls);d.files.forEach(f=>f.cls=cls);
   for(const f of d.files)if(norm(f.nom).includes(q))out.push({...f,cls})}catch(err){}}
  det.innerHTML='<h2 style="margin:0">Resultats per a «'+esc(e.target.value.trim())+'»</h2><p class="meta">'+out.length+' coincidències</p>'+
   (out.length?llista(out,true):'<p class="buit">Cap resultat.</p>');
