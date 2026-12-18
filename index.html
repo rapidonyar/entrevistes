@@ -1,28 +1,49 @@
 <!DOCTYPE html><html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Entrevistes · El Bosc de la Pabordia</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗓️</text></svg>">
 <style>
-:root{font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#1c2b26;background:#f4f7f5}
-*{box-sizing:border-box}body{margin:0}main{max-width:1000px;margin:auto;padding:clamp(14px,3vw,32px)}
-header{background:linear-gradient(135deg,#064e3b,#047857 60%,#0d9488);color:#fff;border-radius:16px;padding:clamp(18px,2.5vw,28px)}
-h1{margin:0;font-size:clamp(1.6rem,3.5vw,2.4rem);font-weight:800}.sub{opacity:.9;margin:.3rem 0 0}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
-button.cls{font:inherit;font-weight:700;padding:18px 8px;border:1px solid #cfe0d8;border-radius:14px;background:#fff;cursor:pointer}
-button.cls:hover,button.cls.on{background:#e7f4ec;border-color:#047857}
-button.cls small{display:block;font-weight:400;color:#5b6f66;margin-top:4px}
-.card{background:#fff;border:1px solid #dfe9e3;border-radius:16px;padding:clamp(16px,2.5vw,26px);margin-top:14px}
-table{width:100%;border-collapse:collapse}td,th{padding:8px 10px;border-bottom:1px solid #e6efe9;text-align:left}
-tr.lliure td{color:#9db3a8}.total{font-weight:800;margin-top:16px}
-#estat{color:#5b6f66}.cerca{width:100%;font:inherit;padding:10px 12px;border:1px solid #cfe0d8;border-radius:10px;margin:12px 0}
-@media(max-width:640px){.grid{grid-template-columns:repeat(3,1fr);gap:8px}button.cls{padding:14px 4px}}
+:root{font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#17251f}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#eef6f1,#f7f9f7 320px)}
+main{max-width:1040px;margin:auto;padding:clamp(14px,3vw,32px)}
+header{background:linear-gradient(135deg,#064e3b,#047857 55%,#0d9488);color:#fff;border-radius:20px;padding:clamp(20px,3vw,32px);box-shadow:0 10px 30px rgba(6,78,59,.25)}
+h1{margin:0;font-size:clamp(1.7rem,4vw,2.6rem);font-weight:800;letter-spacing:-.02em}
+.sub{opacity:.92;margin:.35rem 0 0}.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.stat{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);border-radius:14px;padding:8px 14px}
+.stat b{font-size:1.25rem;display:block;line-height:1.15}.stat span{font-size:.78rem;opacity:.9}
+.cerca{width:100%;font:inherit;padding:13px 16px;border:1px solid #cfe0d8;border-radius:14px;margin:16px 0 4px;background:#fff;box-shadow:0 2px 10px rgba(6,78,59,.06)}
+.grup{margin-top:18px}.grup h2{margin:0 0 8px;font-size:1rem;text-transform:uppercase;letter-spacing:.08em;color:#40604f;display:flex;align-items:center;gap:8px}
+.grup h2::before{content:"";width:12px;height:12px;border-radius:4px;background:var(--c)}
+.parell{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button.cls{font:inherit;text-align:left;padding:16px;border:1px solid #dfe9e3;border-left:6px solid var(--c);border-radius:16px;background:#fff;cursor:pointer;transition:.15s}
+button.cls:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(6,78,59,.12)}
+button.cls.on{outline:2px solid var(--c);background:#f2faf5}
+button.cls .nom{font-size:1.2rem;font-weight:800}button.cls small{display:block;color:#5b6f66;margin-top:2px}
+.barra{height:6px;border-radius:3px;background:#e6efe9;margin-top:10px;overflow:hidden}.barra i{display:block;height:100%;background:var(--c);width:0;transition:width .6s}
+.card{background:#fff;border:1px solid #dfe9e3;border-radius:20px;padding:clamp(16px,2.5vw,28px);margin-top:22px;box-shadow:0 4px 18px rgba(6,78,59,.07)}
+.card h2{margin:0}.meta{color:#5b6f66;margin:.2rem 0 12px}
+table{width:100%;border-collapse:collapse}td,th{padding:9px 10px;border-bottom:1px solid #e6efe9;text-align:left}
+th{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:#40604f}
+tr.lliure td{color:#a7bcb0}tr.avui td{background:#fff7e0;font-weight:600}
+.dia{font-weight:700;color:#064e3b;white-space:nowrap}.tipus{background:#e7f4ec;border-radius:999px;padding:1px 9px;font-size:.8rem;font-weight:700;color:#047857}
+.accions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.accions button{font:inherit;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid #cfe0d8;background:#fff;cursor:pointer}
+.accions button:hover{background:#e7f4ec}
+#estat{color:#5b6f66}footer{color:#7d9387;font-size:.85rem;margin:18px 2px}
+@media(max-width:560px){.parell{grid-template-columns:1fr 1fr;gap:8px}button.cls{padding:12px}td,th{padding:8px 6px}}
+@media print{.cerca,.accions,#grups{display:none}body{background:#fff}}
 </style></head><body><main>
-<header><h1>Entrevistes</h1><p class="sub">El Bosc de la Pabordia · horaris per classe, actualitzats des del full de dades</p></header>
-<input class="cerca" id="cerca" type="search" placeholder="Cerca un nen o una nena…">
+<header><h1>🗓️ Entrevistes</h1><p class="sub">El Bosc de la Pabordia · horaris per classe, actualitzats des del full de dades</p>
+<div class="stats"><div class="stat"><b id="st-total">…</b><span>entrevistes demanades</span></div>
+<div class="stat"><b>18</b><span>classes</span></div>
+<div class="stat"><b id="st-lliures">…</b><span>franges lliures</span></div></div></header>
+<input class="cerca" id="cerca" type="search" placeholder="🔎 Cerca un nen o una nena a qualsevol classe…">
 <div id="grups"></div>
 <div class="card" id="detall"><p id="estat">Prem una classe per veure’n els horaris.</p></div>
-<p class="total" id="total"></p>
+<footer>Dades en directe del full «Entrevistes Bosc». Si canvies horaris o noms al full, aquesta pàgina ho reflecteix sense tocar-la.</footer>
 </main><script>
 const LINKS={"XalA": "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ38PX3P-ieGJrcTc7StZdg8H5VmEeQKOAvI0GFUF7PhzHe6Pf9O84UFjXVUqgHWeaGWE6QL5T7fePF/pubhtml?gid=668060144&single=true", "PonA": "https://docs.google.com/spreadsheets/d/e/2PACX-1vS-qtw0003p_6Ep6pnvhOhGNSzTfAu9ewIqzik_mpzG42MnqsCDEvR7wRRz_vD1-0r_0g6IQNoEFUDz/pubhtml?gid=279325234&single=true", "TramA": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRlLUoaH84krB-C3ygrn9-pL_qGVC1VxtndGE6uzsK4LCAJp0GTZ8ALloHfwjeeiYfG6q1L8rTXkvPC/pubhtml?gid=1083122892&single=true", "XalB": "https://docs.google.com/spreadsheets/d/e/2PACX-1vT3Cssm5En0jT3SE8Yb3ZUouZk5U7rodXYlnZyIBpQIe8M98g4mSTDkkD2bMS52jLiXoqJGDpEIjMYQ/pubhtml?gid=432030036&single=true", "PonB": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSRrc4BgOo89C0CxxsT9cQsf-oJ54rzLeG-fLQO-mGMiUnvvrYQCBngtLGmgtoZB77m9Ww2gN2wZCvZ/pubhtml?gid=353850711&single=true", "TramB": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTC7UB-RxbRMD-ZH5Z6bBga6C78sxSq6XuftD7kXYq7UC6X2bREv6P1eElAXN5_XYJCVpIJpYW-I1Hh/pubhtml?gid=1690924609&single=true", "1rA": "https://docs.google.com/spreadsheets/d/e/2PACX-1vQiMLvfvifs05LblVuUtWkr_EeKACfX1A0TrUgwld0p9J9y_qwc-0PoUSpx0YswDUQh9L1VctQ-fNAT/pubhtml?gid=1545136919&single=true", "2nA": "https://docs.google.com/spreadsheets/d/e/2PACX-1vQbtUZuU3g0rQYaV1C0VN6WiFndI-arWqFEF1PEh58xQ5LtVCWQXe0dd_lz-TZ4yg0Vp26izcUjzDIt/pubhtml?gid=963266859&single=true", "3rA": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSLVxZOXgqEDZPe23f1t1kvdP-g6QwwSSzznM_Upm5Sa_A81ZxjCqNcpyzsfD9iZrKRpNEhIEhR0IBc/pubhtml?gid=1174611962&single=true", "1rB": "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ7odvBieoYsrIpsDIxIN_k4JVFetyqF3rm7b1Spf_WdjpRxS-JqCZqkpe5x-955aVwoum-i99jQb76/pubhtml?gid=136777762&single=true", "2nB": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTA5d3WTSlCVrDNh4f3etSwze974znOm6awsDqQRN265JQ2fsWsbYo8OA8ExQh_Iy2PBaJIpXKq4OId/pubhtml?gid=452309450&single=true", "3rB": "https://docs.google.com/spreadsheets/d/e/2PACX-1vS6NP1dXj2JWAfBFtfaFT9edzbvSp5hMUMsGxdeWt7NFO78y1md3gmsqP4z0UaDEtoOMjJWDHdupgS5/pubhtml?gid=431368639&single=true", "4tA": "https://docs.google.com/spreadsheets/d/e/2PACX-1vQcVSjKnAd74wLb8ABAY1ogXM19WwXeCn0lVn2SqCS4j6v1QlaSggS4VqmTADyChiIXIPMvWbpRKI1N/pubhtml?gid=1518437294&single=true", "5èA": "https://docs.google.com/spreadsheets/d/e/2PACX-1vThwWMtCUMQqaviGCtwEe2LXJ_UINVf0N230DWDoUHeIoqw-rioVh4-BEXA3g0kRx6-Lv3Dq59sOvcx/pubhtml?gid=1661347237&single=true", "6èA": "https://docs.google.com/spreadsheets/d/e/2PACX-1vTouSZaZnZtFHoz8NrhaukmeS1-1azw-QfT_akAPVH1vHk82oT5a37dCqNkpdvVFT0pJUNlwFQneype/pubhtml?gid=985178094&single=true", "4tB": "https://docs.google.com/spreadsheets/d/e/2PACX-1vS1k8yNylogY-i9jTZa1JZeb0RQHaPmQIYQDuFl9iNcj64QybZCIHjGnr7jNRWkB2Ed7QLCTsEzu4uJ/pubhtml?gid=1614007695&single=true", "5èB": "https://docs.google.com/spreadsheets/d/e/2PACX-1vQkDRhGlso0fZ7IQsVqPHeuwFXFXkGojgc2F6WfFacgfO_v6wKeaOMpCzBO4lNpMioxW2zeJh9gPOjM/pubhtml?gid=598509524&single=true", "6èB": "https://docs.google.com/spreadsheets/d/e/2PACX-1vRPL591i0wH5DmPyJ7rwPhDAypl7EX6AZj51wYy9eNIq6mPEGhCqvIjcqhKvyhnyBUMjBa90xPGOnd7/pubhtml?gid=2114946431&single=true"};
-const GRUPS=[["XalA","PonA","TramA"],["XalB","PonB","TramB"],["1rA","2nA","3rA"],["1rB","2nB","3rB"],["4tA","5èA","6èA"],["4tB","5èB","6èB"]];
+const NIVELLS=[["Xaloc","#0ea5e9","Xal"],["Ponent","#f59e0b","Pon"],["Tramuntana","#8b5cf6","Tram"],
+["1r","#10b981","1r"],["2n","#06b6d4","2n"],["3r","#3b82f6","3r"],["4t","#ec4899","4t"],["5è","#f97316","5è"],["6è","#ef4444","6è"]];
 const csvUrl=u=>u.replace('/pubhtml?','/pub?')+'&output=csv';
 function parseCSV(t){const rows=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];
  if(q){if(ch=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=ch}
@@ -36,28 +57,43 @@ async function dades(cls){if(!cache[cls]){let t=null;for(let i=0;i<4&&t===null;i
  const files=rows.filter(r=>r[1]&&/,/.test(r[1])&&r[2]!==undefined&&!/entrevistes/i.test(r[1]))
    .map(r=>({quan:r[1],nom:r[2],tipus:r[3]||''}));
  const n=parseInt((titol.match(/(\d+)\s+entrevistes/)||[])[1])||files.filter(f=>f.nom&&f.nom!='-').length;
- cache[cls]={titol,files,n}}return cache[cls]}
+ const lliures=files.filter(f=>!f.nom||f.nom=='-').length;
+ cache[cls]={titol,files,n,lliures}}return cache[cls]}
 const grups=document.getElementById('grups');
-for(const g of GRUPS){const d=document.createElement('div');d.className='grid';
- for(const cls of g){const b=document.createElement('button');b.className='cls';b.dataset.cls=cls;
-  b.innerHTML=cls+'<small>…</small>';b.onclick=()=>mostra(cls);d.appendChild(b)}grups.appendChild(d)}
+for(const [nom,color,prefix] of NIVELLS){const g=document.createElement('section');g.className='grup';g.style.setProperty('--c',color);
+ g.innerHTML='<h2>'+nom+'</h2>';const p=document.createElement('div');p.className='parell';
+ for(const lletra of ['A','B']){const cls=prefix+lletra;const b=document.createElement('button');b.className='cls';b.dataset.cls=cls;
+  b.innerHTML='<span class="nom">'+cls+'</span><small>carregant…</small><div class="barra"><i></i></div>';
+  b.onclick=()=>mostra(cls);p.appendChild(b)}
+ g.appendChild(p);grups.appendChild(g)}
+const avui=new Date();const avuiTxt=String(avui.getDate()).padStart(2,'0')+'/'+String(avui.getMonth()+1).padStart(2,'0');
+function taula(files,ambClasse){return '<table><thead><tr>'+(ambClasse?'<th>Classe</th>':'')+'<th>Dia i hora</th><th>Nen/a</th><th></th></tr></thead><tbody>'+
+ files.map(f=>{const cls=f.cls||'';const lliure=!f.nom||f.nom=='-';
+  return '<tr class="'+(lliure?'lliure':'')+(f.quan.includes(avuiTxt)?' avui':'')+'">'+(ambClasse?'<td><b>'+cls+'</b></td>':'')+
+  '<td class="dia">'+f.quan+'</td><td>'+(lliure?'lliure':f.nom)+'</td><td>'+(f.tipus&&!lliure?'<span class="tipus">'+f.tipus+'</span>':'')+'</td></tr>'}).join('')+'</tbody></table>'}
 async function mostra(cls){document.querySelectorAll('button.cls').forEach(b=>b.classList.toggle('on',b.dataset.cls==cls));
+ history.replaceState(null,'','#'+encodeURIComponent(cls));
  const det=document.getElementById('detall');det.innerHTML='<p id="estat">Carregant '+cls+'…</p>';
  try{const d=await dades(cls);
-  det.innerHTML='<h2 style="margin-top:0">'+d.titol+'</h2><table><thead><tr><th>Dia i hora</th><th>Nen/a</th><th></th></tr></thead><tbody>'+
-   d.files.map(f=>'<tr class="'+(f.nom=='-'||!f.nom?'lliure':'')+'"><td>'+f.quan+'</td><td>'+(f.nom||'-')+'</td><td>'+f.tipus+'</td></tr>').join('')+
-   '</tbody></table>';
+  det.innerHTML='<h2>'+d.titol+'</h2><p class="meta">'+d.files.length+' franges · '+d.lliures+' lliures</p>'+taula(d.files,false)+
+  '<div class="accions"><button onclick="window.print()">🖨️ Imprimeix</button>'+
+  '<button id="copia">🔗 Copia l’enllaç d’aquesta classe</button></div>';
+  document.getElementById('copia').onclick=async e=>{await navigator.clipboard.writeText(location.href);e.target.textContent='✅ Enllaç copiat'};
+  det.scrollIntoView({behavior:'smooth',block:'start'});
  }catch(e){det.innerHTML='<p id="estat">No s’ha pogut carregar '+cls+'. Torna-ho a provar.</p>'}}
-(async()=>{let total=0;for(const cls of Object.keys(LINKS)){try{const d=await dades(cls);total+=d.n;
- const b=document.querySelector('button[data-cls="'+cls+'"] small');if(b)b.textContent=d.n+' entrevistes'}catch(e){}}
- document.getElementById('total').textContent='ENTREVISTES DEMANADES: '+total})();
+(async()=>{let total=0,lliures=0,max=0;const res={};
+ for(const cls of Object.keys(LINKS)){try{const d=await dades(cls);res[cls]=d;total+=d.n;lliures+=d.lliures;max=Math.max(max,d.n)}catch(e){}}
+ for(const [cls,d] of Object.entries(res)){const b=document.querySelector('button[data-cls="'+cls+'"]');
+  if(b){b.querySelector('small').textContent=d.n+' entrevistes · '+d.lliures+' lliures';
+  b.querySelector('.barra i').style.width=Math.round(d.n/max*100)+'%'}
+ document.getElementById('st-total').textContent=total;
+ document.getElementById('st-lliures').textContent=lliures;
+ const inicial=decodeURIComponent(location.hash.slice(1));if(LINKS[inicial])mostra(inicial)})();
 document.getElementById('cerca').addEventListener('input',async e=>{
  const q=e.target.value.trim().toLowerCase();if(q.length<2)return;
  const det=document.getElementById('detall');det.innerHTML='<p id="estat">Cercant…</p>';let out=[];
  for(const cls of Object.keys(LINKS)){try{const d=await dades(cls);
-  for(const f of d.files)if(f.nom.toLowerCase().includes(q))out.push([cls,f])}catch(err){}}
- det.innerHTML='<h2 style="margin-top:0">Resultats</h2>'+(out.length?
-  '<table><thead><tr><th>Classe</th><th>Dia i hora</th><th>Nen/a</th></tr></thead><tbody>'+
-  out.map(([c,f])=>'<tr><td>'+c+'</td><td>'+f.quan+'</td><td>'+f.nom+'</td></tr>').join('')+'</tbody></table>'
-  :'<p id="estat">Cap resultat.</p>')});
+  for(const f of d.files)if(f.nom.toLowerCase().includes(q))out.push({...f,cls})}catch(err){}}
+ det.innerHTML='<h2>Resultats per a «'+e.target.value.trim()+'»</h2><p class="meta">'+out.length+' coincidències</p>'+
+  (out.length?taula(out,true):'<p id="estat">Cap resultat.</p>')});
 </script></body></html>
