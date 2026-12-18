@@ -70,7 +70,8 @@ h1{margin:.5rem 0 .2rem;font-size:clamp(2rem,5.5vw,3.4rem);font-weight:800;lette
 @media(prefers-color-scheme:dark){.fila.dia0{background:#14201a}.fila.dia1{background:#1a2b21}.fila.dia2{background:#21382a}.fila.dia3{background:#2a4634}.fila.dia4{background:#33553f}.fila.dia5{background:#3d654a}.fila.dia6{background:#487556}.fila.dia7{background:#548662}}
 .quan{font-weight:700;color:var(--brand-d);white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(prefers-color-scheme:dark){.quan{color:#bbf7d0}}
-.lliure{opacity:.65;font-style:italic;color:var(--muted)}
+.fila .nom.lliure{font-weight:400}.lliure{opacity:.65;font-style:italic;color:var(--muted)}
+.fila .nom{font-weight:800}
 .tipus{background:#dcfce7;border:1px solid #86efac;border-radius:999px;padding:3px 11px;font-size:.78rem;font-weight:800;color:#14532d}
 .tipus.on{background:var(--brand);color:#fff}
 .cal{display:inline-grid;place-items:center;width:34px;height:34px;margin-left:8px;border-radius:50%;background:var(--surface);border:1px solid var(--line);text-decoration:none;font-size:1rem;vertical-align:middle}
@@ -177,7 +178,7 @@ async function mostra(cls){
    if(!blocs.length||blocs[blocs.length-1].d!==d)blocs.push({d,html:[]});
    const lliure=!f.nom||f.nom=='-';
    blocs[blocs.length-1].html.push('<div class="fila dia'+Math.min(7,dies.indexOf(d))+'"><span class="quan">'+esc(abrev(f.quan))+'</span>'+
-   '<span'+(lliure?' class="lliure"':'')+'>'+(lliure?'lliure':esc(f.nom))+'</span>'+
+   '<span class="nom'+(lliure?' lliure':'')+'">'+(lliure?'lliure':esc(f.nom))+'</span>'+
    '<span>'+(f.tipus&&!lliure?'<span class="tipus'+(f.tipus=='On'?' on':'')+'">'+esc(f.tipus)+'</span>':'')+
    (!lliure&&enllacCal(cls,f)?'<a class="cal" target="_blank" rel="noopener" title="Guarda l’entrevista a Google Calendar" aria-label="Guarda l’entrevista a Google Calendar" href="'+enllacCal(cls,f)+'">📅</a>'+
    '<a class="cal" download="entrevista.ics" title="Guarda l’entrevista a l’iPhone o un altre calendari (.ics)" aria-label="Guarda l’entrevista a l’iPhone o un altre calendari" href="'+enllacIcs(cls,f)+'">🍎</a>':'')+
