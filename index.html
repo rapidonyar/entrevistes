@@ -70,7 +70,7 @@ const avui=new Date();const avuiTxt=String(avui.getDate()).padStart(2,'0')+'/'+S
 function taula(files,ambClasse){return '<table><thead><tr>'+(ambClasse?'<th>Classe</th>':'')+'<th>Dia i hora</th><th>Nen/a</th><th></th></tr></thead><tbody>'+
  files.map(f=>{const cls=f.cls||'';const lliure=!f.nom||f.nom=='-';
   return '<tr class="'+(lliure?'lliure':'')+(f.quan.includes(avuiTxt)?' avui':'')+'">'+(ambClasse?'<td><b>'+cls+'</b></td>':'')+
-  '<td class="dia">'+f.quan+'</td><td>'+(lliure?'lliure':f.nom)+'</td><td>'+(f.tipus&&!lliure?'<span class="tipus'+(f.tipus=='On'?' on':'')+'">'+(f.tipus=='On'?'Online':f.tipus=='Pr'?'Presencial':f.tipus)+'</span>':'')+'</td></tr>'}).join('')+'</tbody></table>'}
+  '<td class="dia">'+f.quan.replace(/DILLUNS/i,'dl').replace(/DIMARTS/i,'dm').replace(/DIMECRES/i,'dx').replace(/DIJOUS/i,'dj').replace(/DIVENDRES/i,'dv')+'</td><td>'+(lliure?'lliure':f.nom)+'</td><td>'+(f.tipus&&!lliure?'<span class="tipus'+(f.tipus=='On'?' on':'')+'">'+f.tipus+'</span>':'')+'</td></tr>'}).join('')+'</tbody></table>'}
 async function mostra(cls){document.querySelectorAll('button.cls').forEach(b=>b.classList.toggle('on',b.dataset.cls==cls));
  history.replaceState(null,'','#'+encodeURIComponent(cls));
  const det=document.getElementById('detall');det.innerHTML='<p id="estat">Carregant '+cls+'…</p>';
