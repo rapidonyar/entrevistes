@@ -268,7 +268,9 @@ async function mostra(cls){document.querySelectorAll('button.cls').forEach(b=>b.
 
 let timer;
 document.getElementById('cerca').addEventListener('input',e=>{clearTimeout(timer);timer=setTimeout(async()=>{
- const q=e.target.value.trim().toLowerCase();if(q.length<2)return;
+ const q=e.target.value.trim().toLowerCase();
+ if(q.length<2){const det=document.getElementById('detall');
+  det.innerHTML='<p id="estat">Prem una classe per veure’n els horaris.</p>';return}
  const det=document.getElementById('detall');det.style.removeProperty('--c');det.innerHTML='<p id="estat">Cercant…</p>';let out=[];
  for(const cls of Object.keys(LINKS)){try{const d=await dades(cls);
   for(const f of d.files)if(f.nom.toLowerCase().includes(q))out.push({...f,cls})}catch(err){}}
