@@ -42,7 +42,8 @@ h1{margin:0 0 .15rem;font-size:clamp(1.35rem,5vw,2rem);font-weight:800;letter-sp
 .stat b{display:block;font-size:clamp(1.4rem,3.4vw,2rem);font-weight:800;line-height:1.1;letter-spacing:-.02em}
 .stat span{font-size:.78rem;opacity:.9}
 .xifres{position:relative;z-index:1;display:flex;justify-content:space-between;gap:12px;margin-top:16px;color:#e8f5ee;font-size:.95rem}.xifres b{font-size:.85rem;font-weight:800;color:#fff}
-.barra-total{position:relative;z-index:1;height:8px;border-radius:4px;background:rgba(255,255,255,.35);margin-top:8px;overflow:hidden}
+.barra-fila{position:relative;z-index:1;display:flex;align-items:center;gap:10px;margin-top:16px;color:#fff}.barra-fila b{font-size:.85rem;font-weight:800}
+.barra-total{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.35);overflow:hidden}
 .barra-total i{display:block;height:100%;background:#fff;width:0;border-radius:4px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
 
 /* SEARCH */
@@ -157,8 +158,7 @@ body{background:#fff;font-size:11px}main{padding:0}.card{box-shadow:none;border:
    <p class="sub">El Bosc de la Pabordia · Horaris per classe</p>
   </div>
  </div>
- <div class="xifres"><b id="st-total">…</b><b id="st-lliures">…</b></div>
- <div class="barra-total" id="barra-total"><i></i></div>
+ <div class="barra-fila"><b id="st-total">…</b><div class="barra-total" id="barra-total"><i></i></div><b id="st-lliures">…</b></div>
 </header>
 
 <div class="cercabar"><div class="cerca-wrap">
