@@ -265,7 +265,7 @@ async function mostra(cls){document.querySelectorAll('button.cls').forEach(b=>b.
   const pinta=()=>{const fs=nomesLliures?d.files.filter(f=>!f.nom||f.nom=='-'):d.files;
    document.getElementById('llistat').innerHTML=fs.length?llista(fs,false):'<p class="buit">No hi ha cap franja lliure.</p>'};
   det.style.setProperty('--c',colorDe(cls));
-  det.innerHTML='<h2 class="print-titol">ENTREVISTES '+esc(cls)+'</h2><div class="det-head"><h2><span class="badge">'+esc(cls)+'</span><span>'+esc(d.titol.replace(/^[^.]*\.\s*/,''))+'</span></h2>'+
+  det.innerHTML='<h2 class="print-titol">ENTREVISTES '+esc(cls)+'</h2><div class="det-head"><h2><span class="badge'+(cls.startsWith('1r')?' clar':'')+'">'+esc(cls)+'</span><span>'+esc(d.titol.replace(/^[^.]*\.\s*/,''))+'</span></h2>'+
    '<span class="det-accions"><button class="filtre" id="filtre" aria-pressed="'+nomesLliures+'">Només franges lliures</button>'+
    '<button class="tanca" id="tanca" title="Torna a la pàgina inicial" aria-label="Torna a la pàgina inicial">✕</button></span></div>'+
    '<p class="meta">'+d.files.length+' franges · '+d.lliures+' lliures</p><div id="llistat"></div>'+
