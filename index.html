@@ -97,7 +97,8 @@ button.cls small{display:block;color:var(--muted);margin-top:4px;font-size:.85re
 .tanca:hover{background:var(--line)}
 
 .llista{display:flex;flex-direction:column;gap:14px}
-.bloc-dia{border:1.5px solid var(--line);border-radius:18px;overflow:hidden}
+.bloc-dia{border:2.5px solid var(--muted);border-radius:18px;overflow:hidden;margin-bottom:18px}
+.dia-cap{font-size:1.45rem;font-weight:800;letter-spacing:-.01em;padding:12px 14px 4px;color:var(--ink)}
 .bloc-dia .fila{border-radius:0}
 .fila{display:grid;grid-template-columns:auto 1fr auto;gap:6px 16px;align-items:center;padding:12px 14px;border-radius:14px;
   border:1px solid transparent;border-bottom-color:var(--line)}
@@ -244,7 +245,7 @@ function llista(files,ambClasse){
   const esAvui=f.quan.includes(avuiTxt);
   return '<div class="fila dia'+Math.min(7,dies.indexOf(dataDe(f)))+(ambClasse?' cls3':'')+(lliure?' lliure':'')+(esAvui?' avui':'')+(canvi?' canvi':'')+'"'+(c?' style="--c:'+c+'"':'')+'>'+
    (ambClasse?'<span class="cl">'+esc(cls)+'</span>':'')+
-   '<span class="quan">'+abrev(f.quan)+(esAvui?'<span class="avui-tag">AVUI</span>':'')+'</span>'+
+   '<span class="quan">'+(ambClasse?abrev(f.quan):esc((f.quan.split(',')[1]||f.quan).trim()))+(esAvui&&ambClasse?'<span class="avui-tag">AVUI</span>':'')+'</span>'+
    '<span class="nom">'+(lliure?'lliure':esc(f.nom))+'</span>'+
    '<span>'+(f.tipus&&!lliure?'<span class="tipus'+(f.tipus=='On'?' on':'')+'">'+esc(f.tipus)+'</span>':'')+
    (!lliure&&enllacCal(cls,f)?'<a class="cal" target="_blank" rel="noopener" title="Guarda l’entrevista a Google Calendar" aria-label="Guarda l’entrevista a Google Calendar" href="'+enllacCal(cls,f)+'"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="display:block;margin:auto"><path fill="#3ddc84" d="M7.2 16.5v2.7c0 .8.7 1.5 1.5 1.5s1.5-.7 1.5-1.5v-2.2h3.6v2.2c0 .8.7 1.5 1.5 1.5s1.5-.7 1.5-1.5v-2.7c1.2-.2 2.1-1.2 2.1-2.5V8.6H5.1V14c0 1.3.9 2.3 2.1 2.5zM5.1 7.6h13.8c0-2.6-1.6-4.9-4-6l1-1.8c.1-.2 0-.5-.2-.6-.2-.1-.5 0-.6.2l-1.1 1.9C12.9 1 11.1 1 9.9 1.3L8.9-.6c-.1-.2-.4-.3-.6-.2-.2.1-.3.4-.2.6l1 1.8c-2.4 1.1-4 3.4-4 6zM9 5.4c-.4 0-.7-.3-.7-.7s.3-.7.7-.7.7.3.7.7-.3.7-.7.7zm6 0c-.4 0-.7-.3-.7-.7s.3-.7.7-.7.7.3.7.7-.3.7-.7.7zM3.6 8.6c-.8 0-1.5.7-1.5 1.5v4.4c0 .8.7 1.5 1.5 1.5s1.5-.7 1.5-1.5v-4.4c0-.8-.7-1.5-1.5-1.5zm16.8 0c-.8 0-1.5.7-1.5 1.5v4.4c0 .8.7 1.5 1.5 1.5s1.5-.7 1.5-1.5v-4.4c0-.8-.7-1.5-1.5-1.5z" transform="translate(0 1)"/></svg></a>'+
@@ -252,9 +253,9 @@ function llista(files,ambClasse){
    '</span></div>'};
  if(ambClasse)return '<div class="llista">'+files.map(fila).join('')+'</div>';
  const blocs=[];files.forEach((f,i)=>{const d=dataDe(f);
-  if(!blocs.length||blocs[blocs.length-1].d!==d)blocs.push({d,html:[]});
+  if(!blocs.length||blocs[blocs.length-1].d!==d)blocs.push({d,cap:f.quan.split(',')[0],html:[]});
   blocs[blocs.length-1].html.push(fila(f,i))});
- return '<div class="llista">'+blocs.map(b=>'<div class="bloc-dia">'+b.html.join('')+'</div>').join('')+'</div>'}
+ return '<div class="llista">'+blocs.map(b=>'<div class="bloc-dia"><div class="dia-cap">'+abrev(b.cap)+'</div>'+b.html.join('')+'</div>').join('')+'</div>'}
 
 let nomesLliures=false;
 async function mostra(cls){document.querySelectorAll('button.cls').forEach(b=>b.classList.toggle('on',b.dataset.cls==cls));

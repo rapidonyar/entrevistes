@@ -63,7 +63,8 @@ h1{margin:.5rem 0 .2rem;font-size:clamp(2rem,5.5vw,3.4rem);font-weight:800;lette
 .tanca{position:absolute;top:0;right:0;flex:none;font:inherit;font-size:1.35rem;font-weight:800;width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer;display:grid;place-items:center;line-height:1}
 .tanca:hover{background:var(--line)}
 .meta{color:var(--muted);margin:.3rem 0 14px}
-.bloc-dia{border:1.5px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:14px}
+.bloc-dia{border:2.5px solid var(--muted);border-radius:18px;overflow:hidden;margin-bottom:18px}
+.dia-cap{font-size:1.45rem;font-weight:800;letter-spacing:-.01em;padding:12px 14px 4px;color:var(--ink)}
 .fila{display:grid;grid-template-columns:auto 1fr auto;gap:6px 16px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
 .fila:last-child{border-bottom:0}
 .fila.dia0{background:#f0fdf4}.fila.dia1{background:#dcfce7}.fila.dia2{background:#bbf7d0}.fila.dia3{background:#86efac}.fila.dia4{background:#4ade80}.fila.dia5{background:#22c55e}.fila.dia6{background:#16a34a}.fila.dia7{background:#15803d}
@@ -186,7 +187,7 @@ async function mostra(cls){
   det.innerHTML='<div class="det-head"><h2><span class="badge" style="background:'+COLOR[cls]+';color:#fff">'+esc(cls)+'</span><span>'+esc(titol.replace(/^[^.]*\.\s*/,''))+'</span></h2>'+
    '<button class="tanca" id="tanca" aria-label="Tanca">✕</button></div>'+
    '<p class="meta">'+franges.length+' franges · '+(franges.length-demanades)+' lliures</p>'+
-   blocs.map(b=>'<div class="bloc-dia">'+b.html.join('')+'</div>').join('');
+   blocs.map(b=>'<div class="bloc-dia"><div class="dia-cap">'+esc(abrev(b.d))+'</div>'+b.html.join('')+'</div>').join('');
   document.getElementById('tanca').onclick=()=>fin.close();
   det.scrollTop=0;
  }catch(e){det.innerHTML='<p>No s’ha pogut carregar '+esc(cls)+'. Torna-ho a provar.</p>'}
