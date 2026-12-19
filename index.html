@@ -255,7 +255,7 @@ function llista(files,ambClasse){
  const blocs=[];files.forEach((f,i)=>{const d=dataDe(f);
   if(!blocs.length||blocs[blocs.length-1].d!==d)blocs.push({d,cap:f.quan.split(',')[0],html:[]});
   blocs[blocs.length-1].html.push(fila(f,i))});
- return '<div class="llista">'+blocs.map((b,bi)=>'<div class="bloc-dia"><div class="dia-cap dia'+Math.min(7,bi)+'">'+abrev(b.cap)+'</div>'+b.html.join('')+'</div>').join('')+'</div>'}
+ return '<div class="llista">'+blocs.map((b,bi)=>'<div class="bloc-dia"><div class="dia-cap dia'+Math.min(7,bi)+'">'+esc(b.cap.charAt(0)+b.cap.slice(1).toLowerCase())+'</div>'+b.html.join('')+'</div>').join('')+'</div>'}
 
 let nomesLliures=false;
 async function mostra(cls){document.querySelectorAll('button.cls').forEach(b=>b.classList.toggle('on',b.dataset.cls==cls));
