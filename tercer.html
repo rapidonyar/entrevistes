@@ -187,7 +187,7 @@ async function mostra(cls){
   det.innerHTML='<div class="det-head"><h2><span class="badge" style="background:'+COLOR[cls]+';color:#fff">'+esc(cls)+'</span><span>'+esc(titol.replace(/^[^.]*\.\s*/,''))+'</span></h2>'+
    '<button class="tanca" id="tanca" aria-label="Tanca">✕</button></div>'+
    '<p class="meta">'+franges.length+' franges · '+(franges.length-demanades)+' lliures</p>'+
-   blocs.map(b=>'<div class="bloc-dia"><div class="dia-cap">'+esc(abrev(b.d))+'</div>'+b.html.join('')+'</div>').join('');
+   blocs.map(b=>'<div class="bloc-dia"><div class="dia-cap">'+esc(b.d.charAt(0)+b.d.slice(1).toLowerCase())+'</div>'+b.html.join('')+'</div>').join('');
   document.getElementById('tanca').onclick=()=>fin.close();
   det.scrollTop=0;
  }catch(e){det.innerHTML='<p>No s’ha pogut carregar '+esc(cls)+'. Torna-ho a provar.</p>'}
