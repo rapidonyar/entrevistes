@@ -68,6 +68,7 @@ button.cls:hover{transform:translateY(-3px);box-shadow:var(--shadow-h);border-co
 button.cls:focus-visible{outline:3px solid var(--c);outline-offset:2px}
 button.cls.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 8%,var(--surface))}
 button.cls .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+button.cls[data-cls='1rA'] .nom,button.cls[data-cls='1rB'] .nom{color:#000}
 button.cls .nom{font-size:1.5rem;font-weight:800;letter-spacing:-.02em}
 button.cls .pct{font-size:.74rem;font-weight:700;color:color-mix(in srgb,var(--c) 55%,#000);background:color-mix(in srgb,var(--c) 14%,transparent);padding:3px 9px;border-radius:999px}
 button.cls small{display:block;color:var(--muted);margin-top:4px;font-size:.85rem}
@@ -87,7 +88,7 @@ button.cls small{display:block;color:var(--muted);margin-top:4px;font-size:.85re
 .det-head{position:relative;padding-right:58px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between}
 .det-head h2{margin:0;font-size:clamp(1.25rem,3vw,1.7rem);letter-spacing:-.02em;display:flex;align-items:center;gap:12px}
 .badge{display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1;min-width:48px;height:48px;padding:0 12px;border-radius:14px;color:#fff;background:var(--c,var(--brand));font-weight:800}
-.badge.clar{color:#14231c}
+.badge.clar{color:#000}
 .meta{color:var(--muted);margin:.3rem 0 14px}
 .filtre{font:inherit;font-weight:600;font-size:.85rem;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
 .filtre[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
