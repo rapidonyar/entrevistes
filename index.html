@@ -74,7 +74,8 @@ button.cls .top{display:flex;align-items:center;justify-content:space-between;ga
 button.cls .nom{font-size:1.5rem;font-weight:800;letter-spacing:-.02em}
 button.cls .pct{font-size:.74rem;font-weight:700;color:color-mix(in srgb,var(--c) 55%,#000);background:color-mix(in srgb,var(--c) 14%,transparent);padding:3px 9px;border-radius:999px}
 button.cls small{display:block;color:var(--muted);margin-top:4px;font-size:.85rem}
-.barra{height:7px;border-radius:4px;background:var(--soft);margin-top:12px;overflow:hidden}
+.barra-fila-cls{display:flex;align-items:center;gap:8px;margin-top:12px}.barra-fila-cls b{font-size:.85rem;font-weight:800;color:var(--ink)}
+.barra{flex:1;height:7px;border-radius:4px;background:var(--soft);overflow:hidden}
 .barra i{display:block;height:100%;background:var(--c);width:0;border-radius:4px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
 .carrega small{color:transparent;position:relative;width:70%;border-radius:6px;background:linear-gradient(90deg,var(--soft),var(--line),var(--soft));background-size:200% 100%;animation:sk 1.2s infinite}
 @keyframes sk{to{background-position:-200% 0}}
@@ -196,7 +197,7 @@ const FILES=[['Educació Infantil: Xaloc a Tramuntana',NIVELLS.slice(0,3)],['Cic
 for(const [titol,nivells] of FILES){const g=document.createElement('section');g.className='grup';g.style.setProperty('--c',nivells[0][1]);
  g.innerHTML='<h2>'+titol+'</h2>';const p=document.createElement('div');p.className='parell'+(nivells.length>2?' sis':'');
  for(const [nom,color,prefix] of nivells)for(const lletra of ['A','B']){const cls=prefix+lletra;const b=document.createElement('button');b.className='cls carrega';b.dataset.cls=cls;b.style.setProperty('--c',color);
-  b.innerHTML='<div class="top"><span class="nom">'+cls+'</span></div><small>carregant…</small><div class="barra"><i></i></div>';
+  b.innerHTML='<div class="top"><span class="nom">'+cls+'</span></div><small>carregant…</small><div class="barra-fila-cls"><b class="n-ent">…</b><div class="barra"><i></i></div><b class="n-lli">…</b></div>';
   b.onclick=()=>mostra(cls);p.appendChild(b)}
  g.appendChild(p);grups.appendChild(g)}
 
@@ -305,7 +306,7 @@ async function mostra(cls){document.querySelectorAll('button.cls').forEach(b=>b.
  for(const [cls,d] of Object.entries(res)){total+=d.n;lliures+=d.lliures;
   const b=document.querySelector('button[data-cls="'+cls+'"]');
   if(b){b.classList.remove('carrega');const pct=Math.round(d.n/(d.n+d.lliures||1)*100);
-   b.querySelector('small').innerHTML=d.n+' entrevistes<br>'+d.lliures+' lliures';
+   b.querySelector('small').remove();b.querySelector('.n-ent').textContent=d.n;b.querySelector('.n-lli').textContent=d.lliures;
    
    b.querySelector('.barra').title=pct+'%';
    requestAnimationFrame(()=>b.querySelector('.barra i').style.width=pct+'%')}}
