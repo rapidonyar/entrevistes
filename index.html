@@ -115,7 +115,7 @@ button.cls small{display:block;color:var(--muted);margin-top:4px;font-size:.85re
 .fila.avui{background:#fff6dc;border-color:#f3d36b}
 @media(prefers-color-scheme:dark){.fila.avui{background:#3a3012;border-color:#8a7220}}
 .fila .avui-tag{font-size:.65rem;font-weight:800;letter-spacing:.08em;background:#f59e0b;color:#fff;padding:2px 8px;border-radius:999px;margin-left:8px;vertical-align:middle}
-.cl{font-weight:800;color:color-mix(in srgb,var(--c,var(--brand)) 70%,#000)}
+.cl{font-weight:800;border:2px solid #fff;border-radius:8px;padding:1px 7px;text-align:center;color:color-mix(in srgb,var(--c,var(--brand)) 70%,#000)}
 .tipus{background:#dcfce7;border:1px solid #86efac;border-radius:999px;padding:3px 11px;font-size:.78rem;font-weight:800;color:#14532d;white-space:nowrap}
 .tipus.on{background:var(--brand);color:#fff}
 .cal{display:inline-grid;place-items:center;width:30px;height:30px;margin-left:8px;border-radius:50%;background:var(--surface);border:1px solid var(--line);text-decoration:none;font-size:.9rem;vertical-align:middle}
@@ -133,7 +133,7 @@ footer{color:var(--muted);font-size:.85rem;margin:26px 4px 0;text-align:center}
   .stats{gap:8px}.stat{padding:10px 12px}
   .fila,.fila.cls3{grid-template-columns:1fr auto}
   .fila .quan{grid-column:1/-1;font-size:.9rem}
-  .fila.cls3 .cl{display:none}
+  
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @page{margin:12mm}
@@ -333,7 +333,8 @@ cercaEl.addEventListener('input',e=>{clearTimeout(timer);const seq=++cercaSeq;ti
  for(const cls of ORDRE){try{const d=await dades(cls);d.files.forEach(f=>f.cls=cls);
   for(const f of d.files)if(norm(f.nom).includes(q))out.push({...f,cls})}catch(err){}}
  if(seq!==cercaSeq)return;
- det.innerHTML='<h2 style="margin:0">Resultats per a «'+esc(e.target.value.trim())+'»</h2><p class="meta">'+out.length+' coincidències</p>'+
+ det.innerHTML='<button class="tanca" id="tanca-cerca" title="Tanca" aria-label="Tanca">✕</button><h2 style="margin:0">Resultats per a «'+esc(e.target.value.trim())+'»</h2><p class="meta">'+out.length+' coincidències</p>'+
   (out.length?llista(out,true):'<p class="buit">Cap resultat.</p>');
+ document.getElementById('tanca-cerca').onclick=()=>{document.getElementById('finestra').close()};
  det.scrollTop=0},1000)});
 </script></body></html>
