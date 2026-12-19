@@ -324,8 +324,10 @@ const finEl=document.getElementById('finestra');
 finEl.addEventListener('click',e=>{if(e.target===finEl)finEl.close()});
 finEl.addEventListener('close',()=>{document.querySelectorAll('button.cls').forEach(b=>b.classList.remove('on'));
  history.replaceState(null,'',location.pathname)});
-let timer;
-document.getElementById('cerca').addEventListener('input',e=>{clearTimeout(timer);timer=setTimeout(async()=>{
+let timer,cercaSeq=0;
+const cercaEl=document.getElementById('cerca');
+cercaEl.addEventListener('keydown',()=>{clearTimeout(timer);cercaSeq++});
+cercaEl.addEventListener('input',e=>{clearTimeout(timer);const seq=++cercaSeq;timer=setTimeout(async()=>{if(seq!==cercaSeq)return;
  const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
  const q=norm(e.target.value.trim());
  if(q.length<2){const det=document.getElementById('detall');
@@ -334,6 +336,7 @@ document.getElementById('cerca').addEventListener('input',e=>{clearTimeout(timer
  const ORDRE=['XalA','XalB','PonA','PonB','TramA','TramB','1rA','1rB','2nA','2nB','3rA','3rB','4tA','4tB','5èA','5èB','6èA','6èB'];
  for(const cls of ORDRE){try{const d=await dades(cls);d.files.forEach(f=>f.cls=cls);
   for(const f of d.files)if(norm(f.nom).includes(q))out.push({...f,cls})}catch(err){}}
+ if(seq!==cercaSeq)return;
  det.innerHTML='<h2 style="margin:0">Resultats per a «'+esc(e.target.value.trim())+'»</h2><p class="meta">'+out.length+' coincidències</p>'+
   (out.length?llista(out,true):'<p class="buit">Cap resultat.</p>');
  det.scrollTop=0},1000)});
