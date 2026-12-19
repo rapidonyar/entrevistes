@@ -219,7 +219,7 @@ function enllacIcs(cls,f){
   'DTSTAMP:'+ini,'DTSTART:'+ini,'DTEND:'+fi,
   'SUMMARY:'+escIcs('Entrevista '+cls+' – '+f.nom),
   'DESCRIPTION:'+escIcs('Entrevista amb la tutoria de '+cls+' a El Bosc de la Pabordia.'+(f.tipus?' Modalitat: '+(f.tipus=='On'?'en línia':'presencial')+'.':'')),
-  'LOCATION:'+escIcs('El Bosc de la Pabordia, Carrer Riera de Mus, 25, 17003 Girona'),
+  'LOCATION:'+escIcs('El Bosc de la Pabordia, Carrer Riera de Mus, 19, 17003 Girona'),
   'END:VEVENT','END:VCALENDAR'].join('\r\n');
  return 'data:text/calendar;charset=utf-8,'+encodeURIComponent(ics);
 }
@@ -235,7 +235,7 @@ function enllacCal(cls,f){
  const titol='Entrevista '+cls+' – '+f.nom;
  const detalls='Entrevista amb la tutoria de '+cls+' a El Bosc de la Pabordia.'+(f.tipus?' Modalitat: '+(f.tipus=='On'?'en línia':'presencial')+'.':'');
  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(titol)+
-  '&dates='+ini+'/'+fi+'&details='+encodeURIComponent(detalls)+'&location='+encodeURIComponent('El Bosc de la Pabordia, Carrer Riera de Mus, 25, 17003 Girona');
+  '&dates='+ini+'/'+fi+'&details='+encodeURIComponent(detalls)+'&location='+encodeURIComponent('El Bosc de la Pabordia, Carrer Riera de Mus, 19, 17003 Girona');
 }
 function llista(files,ambClasse){
  const dies=[...new Set(files.map(dataDe))];
