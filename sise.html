@@ -67,8 +67,8 @@ h1{margin:.5rem 0 .2rem;font-size:clamp(2rem,5.5vw,3.4rem);font-weight:800;lette
 .dia-cap{font-size:1.45rem;font-weight:800;letter-spacing:-.01em;padding:12px 14px 4px;color:var(--ink)}
 .fila{display:grid;grid-template-columns:auto 1fr auto;gap:6px 16px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
 .fila:last-child{border-bottom:0}
-.fila.dia0{background:#f0fdf4}.fila.dia1{background:#dcfce7}.fila.dia2{background:#bbf7d0}.fila.dia3{background:#86efac}.fila.dia4{background:#4ade80}.fila.dia5{background:#22c55e}.fila.dia6{background:#16a34a}.fila.dia7{background:#15803d}
-@media(prefers-color-scheme:dark){.fila.dia0{background:#14201a}.fila.dia1{background:#1a2b21}.fila.dia2{background:#21382a}.fila.dia3{background:#2a4634}.fila.dia4{background:#33553f}.fila.dia5{background:#3d654a}.fila.dia6{background:#487556}.fila.dia7{background:#548662}}
+.fila.dia0,.dia-cap.dia0{background:#f0fdf4}.fila.dia1,.dia-cap.dia1{background:#dcfce7}.fila.dia2,.dia-cap.dia2{background:#bbf7d0}.fila.dia3,.dia-cap.dia3{background:#86efac}.fila.dia4,.dia-cap.dia4{background:#4ade80}.fila.dia5,.dia-cap.dia5{background:#22c55e}.fila.dia6,.dia-cap.dia6{background:#16a34a}.fila.dia7,.dia-cap.dia7{background:#15803d}
+@media(prefers-color-scheme:dark){.fila.dia0,.dia-cap.dia0{background:#14201a}.fila.dia1,.dia-cap.dia1{background:#1a2b21}.fila.dia2,.dia-cap.dia2{background:#21382a}.fila.dia3,.dia-cap.dia3{background:#2a4634}.fila.dia4,.dia-cap.dia4{background:#33553f}.fila.dia5,.dia-cap.dia5{background:#3d654a}.fila.dia6,.dia-cap.dia6{background:#487556}.fila.dia7,.dia-cap.dia7{background:#548662}}
 .quan{font-weight:700;color:var(--brand-d);white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(prefers-color-scheme:dark){.quan{color:#bbf7d0}}
 .fila .nom.lliure{font-weight:400}.lliure{opacity:.65;font-style:italic;color:var(--muted)}
@@ -187,7 +187,7 @@ async function mostra(cls){
   det.innerHTML='<div class="det-head"><h2><span class="badge" style="background:'+COLOR[cls]+';color:#fff">'+esc(cls)+'</span><span>'+esc(titol.replace(/^[^.]*\.\s*/,''))+'</span></h2>'+
    '<button class="tanca" id="tanca" aria-label="Tanca">✕</button></div>'+
    '<p class="meta">'+franges.length+' franges · '+(franges.length-demanades)+' lliures</p>'+
-   blocs.map(b=>'<div class="bloc-dia"><div class="dia-cap">'+esc(b.d.charAt(0)+b.d.slice(1).toLowerCase())+'</div>'+b.html.join('')+'</div>').join('');
+   blocs.map((b,bi)=>'<div class="bloc-dia"><div class="dia-cap dia'+Math.min(7,bi)+'">'+esc(b.d.charAt(0)+b.d.slice(1).toLowerCase())+'</div>'+b.html.join('')+'</div>').join('');
   document.getElementById('tanca').onclick=()=>fin.close();
   det.scrollTop=0;
  }catch(e){det.innerHTML='<p>No s’ha pogut carregar '+esc(cls)+'. Torna-ho a provar.</p>'}

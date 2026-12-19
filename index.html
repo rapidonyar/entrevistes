@@ -104,8 +104,8 @@ button.cls small{display:block;color:var(--muted);margin-top:4px;font-size:.85re
   border:1px solid transparent;border-bottom-color:var(--line)}
 .fila.cls3{grid-template-columns:44px auto 1fr auto}
 .fila:hover{filter:brightness(.98)}
-.fila.dia0{background:#eef7f0}.fila.dia1{background:#dcf0e2}.fila.dia2{background:#c4e6cf}.fila.dia3{background:#a9dcb9}.fila.dia4{background:#8ed1a3}.fila.dia5{background:#72c48c}.fila.dia6{background:#55b676}.fila.dia7{background:#3aa75f}
-@media(prefers-color-scheme:dark){.fila.dia0{background:#12241a}.fila.dia1{background:#16301f}.fila.dia2{background:#1a3d27}.fila.dia3{background:#1f4a2f}.fila.dia4{background:#245737}.fila.dia5{background:#2a643f}.fila.dia6{background:#307147}.fila.dia7{background:#367f4f}}
+.fila.dia0,.dia-cap.dia0{background:#eef7f0}.fila.dia1,.dia-cap.dia1{background:#dcf0e2}.fila.dia2,.dia-cap.dia2{background:#c4e6cf}.fila.dia3,.dia-cap.dia3{background:#a9dcb9}.fila.dia4,.dia-cap.dia4{background:#8ed1a3}.fila.dia5,.dia-cap.dia5{background:#72c48c}.fila.dia6,.dia-cap.dia6{background:#55b676}.fila.dia7,.dia-cap.dia7{background:#3aa75f}
+@media(prefers-color-scheme:dark){.fila.dia0,.dia-cap.dia0{background:#12241a}.fila.dia1,.dia-cap.dia1{background:#16301f}.fila.dia2,.dia-cap.dia2{background:#1a3d27}.fila.dia3,.dia-cap.dia3{background:#1f4a2f}.fila.dia4,.dia-cap.dia4{background:#245737}.fila.dia5,.dia-cap.dia5{background:#2a643f}.fila.dia6,.dia-cap.dia6{background:#307147}.fila.dia7,.dia-cap.dia7{background:#367f4f}}
 .fila .quan{font-weight:700;color:var(--brand-d);white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(prefers-color-scheme:dark){.fila .quan{color:#6ee7b7}}
 .fila .nom{font-weight:800;font-size:1.12em;letter-spacing:.01em;color:var(--ink)}
@@ -255,7 +255,7 @@ function llista(files,ambClasse){
  const blocs=[];files.forEach((f,i)=>{const d=dataDe(f);
   if(!blocs.length||blocs[blocs.length-1].d!==d)blocs.push({d,cap:f.quan.split(',')[0],html:[]});
   blocs[blocs.length-1].html.push(fila(f,i))});
- return '<div class="llista">'+blocs.map(b=>'<div class="bloc-dia"><div class="dia-cap">'+abrev(b.cap)+'</div>'+b.html.join('')+'</div>').join('')+'</div>'}
+ return '<div class="llista">'+blocs.map((b,bi)=>'<div class="bloc-dia"><div class="dia-cap dia'+Math.min(7,bi)+'">'+abrev(b.cap)+'</div>'+b.html.join('')+'</div>').join('')+'</div>'}
 
 let nomesLliures=false;
 async function mostra(cls){document.querySelectorAll('button.cls').forEach(b=>b.classList.toggle('on',b.dataset.cls==cls));
