@@ -28,6 +28,7 @@ header{position:relative;overflow:hidden;margin:clamp(10px,2vw,22px) 0 0;border-
    radial-gradient(500px 300px at 0% 110%,rgba(250,204,21,.22),transparent 60%),
    linear-gradient(135deg,#052e22,#047857 60%,#0d9488);
   box-shadow:0 20px 50px rgba(6,78,59,.28)}
+.follet{position:absolute;right:0;bottom:0;width:clamp(84px,16vw,130px);z-index:1;pointer-events:none}
 header::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;
   background-image:radial-gradient(#fff 1.2px,transparent 1.2px);background-size:22px 22px}
 .hero{position:relative;z-index:1;display:flex;gap:16px;align-items:center;flex-wrap:nowrap}
@@ -162,7 +163,7 @@ body{background:#fff;font-size:11px}main{padding:0}.card{box-shadow:none;border:
   </div>
  </div>
  <div class="barra-fila"><b id="st-total">…</b><div class="barra-total" id="barra-total"><i></i></div><b id="st-lliures">…</b></div>
-</header>
+<img class="follet" src="follet.svg" alt="" aria-hidden="true"></header>
 
 <div class="cercabar"><div class="cerca-wrap">
  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
