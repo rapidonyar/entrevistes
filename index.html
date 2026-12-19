@@ -335,5 +335,5 @@ document.getElementById('cerca').addEventListener('input',e=>{clearTimeout(timer
   for(const f of d.files)if(norm(f.nom).includes(q))out.push({...f,cls})}catch(err){}}
  det.innerHTML='<h2 style="margin:0">Resultats per a «'+esc(e.target.value.trim())+'»</h2><p class="meta">'+out.length+' coincidències</p>'+
   (out.length?llista(out,true):'<p class="buit">Cap resultat.</p>');
- det.scrollTop=0},250)});
+ det.scrollTop=0},1000)});
 </script></body></html>
