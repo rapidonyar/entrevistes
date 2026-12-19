@@ -57,10 +57,10 @@ h1{margin:.5rem 0 .2rem;font-size:clamp(2rem,5.5vw,3.4rem);font-weight:800;lette
 #finestra[open]{animation:pop .25s ease}
 @keyframes pop{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 #detall{background:var(--surface);border:1px solid var(--line);max-height:94dvh;overflow:auto;border-radius:26px;padding:clamp(18px,3vw,32px)}
-.det-head{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.det-head{position:relative;padding-right:58px;display:flex;align-items:center;justify-content:space-between;gap:14px}
 .det-head h2{margin:0;font-size:clamp(1.15rem,3vw,1.6rem);letter-spacing:-.02em;display:flex;align-items:center;gap:12px}
 .det-head .badge{width:auto;min-width:48px;height:48px;padding:0 12px;border-radius:14px;font-size:1.1rem;box-shadow:none}
-.tanca{flex:none;font:inherit;font-weight:700;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer}
+.tanca{position:absolute;top:0;right:0;flex:none;font:inherit;font-size:1.35rem;font-weight:800;width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer;display:grid;place-items:center;line-height:1}
 .tanca:hover{background:var(--line)}
 .meta{color:var(--muted);margin:.3rem 0 14px}
 .bloc-dia{border:1.5px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:14px}
